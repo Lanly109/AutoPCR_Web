@@ -36,6 +36,7 @@ import ResultSummaryModal, { ResultSummaryRow } from './ResultSummaryModal';
 import ResultInfoModal from './ResultInfoModal';
 import { loadQuickActions, saveQuickActions, QuickActionItem } from './quickActions';
 import { AccountInfo } from './AccountCard';
+import ClanPrepLauncher from '@components/ClanPrep/Launcher';
 import { ScheduleNotifySettings } from './ScheduleNotify';
 
 import { getErrorDescription } from './Config';
@@ -518,9 +519,9 @@ export function DashBoard() {
 
 
     return (
-        <Stack gap={4} minH="full" w="full" p={4} position="relative" zIndex={1}>
+        <Stack gap={{ base: 3, md: 4 }} minH="full" w="full" p={{ base: 0, md: 4 }} position="relative" zIndex={1}>
             <Card.Root variant="elevated" bg="bg.glass" backdropFilter="blur(12px)" shadow="sm" borderRadius="2xl" borderWidth="1px" borderColor="border.subtle">
-                <Card.Body py={2} px={4}>
+                <Card.Body py={2} px={{ base: 2, md: 4 }}>
                     <Flex justify="space-between" align="center" wrap="wrap" gap={2}>
                         <Box>
                             {!userInfo ? (
@@ -532,7 +533,7 @@ export function DashBoard() {
                             )}
                         </Box>
 
-                        <HStack gap={2}>
+                        <HStack gap={{ base: 1, md: 2 }} wrap="wrap" css={{ "& > button": { px: { base: 1.5, md: 2.5 } } }}>
                             <Button size="xs" variant="surface" colorPalette="teal" onClick={showReadme}>
                                 <FiBook /> 使用须知
                             </Button>
@@ -554,7 +555,7 @@ export function DashBoard() {
             <Flex
                 bg="bg.panel"
                 py={2}
-                px={3}
+                px={{ base: 2, md: 3 }}
                 borderRadius="xl"
                 shadow="sm"
                 borderWidth="1px"
@@ -563,9 +564,9 @@ export function DashBoard() {
                 wrap="wrap"
                 gap={2}
             >
-                <HStack gap={2} alignItems="center">
-                    <Box w="80px" flexShrink={0} fontSize="xs" color="fg.muted" lineHeight="1.5" display="flex" alignItems="center">
-                        <Text whiteSpace="nowrap">
+                <HStack gap={{ base: 1, sm: 2 }} w={{ base: 'full', md: 'auto' }} maxW="full" wrap="wrap">
+                    <Box flex={{ base: '1 1 2.5rem', md: '0 0 auto' }} fontSize="xs" color="fg.muted" lineHeight="1.5" display="flex" alignItems="center">
+                        <Text>
                             {selectedAccounts.length > 0
                                 ? '只执行勾选账号'
                                 : batchAccounts.length > 0
@@ -574,7 +575,8 @@ export function DashBoard() {
                         </Text>
                     </Box>
                     <Button
-                        size="sm"
+                        size={{ base: "xs", sm: "sm" }}
+                        minH={9}
                         px={textFitPadding('默认账号')}
                         colorPalette="purple"
                         variant={selectedInBatch ? 'solid' : 'ghost'}
@@ -585,7 +587,8 @@ export function DashBoard() {
                         <FiStar fill={selectedInBatch ? 'currentColor' : 'none'} /> {selectedInBatch ? '取消默认' : '默认账号'}
                     </Button>
                     <Button
-                        size="sm"
+                        size={{ base: "xs", sm: "sm" }}
+                        minH={9}
                         px={textFitPadding('清理全部日常')}
                         colorPalette="orange"
                         variant="ghost"
@@ -598,11 +601,12 @@ export function DashBoard() {
                     </Button>
                 </HStack>
 
-                <Flex flex={1} minW={0} wrap="wrap" alignContent="flex-start" justify="flex-start" alignItems="center" gap={2}>
+                <Flex flex={{ base: '1 1 100%', lg: '1 1 21rem' }} order={{ md: 1, lg: 0 }} minW={0} wrap="wrap" alignItems="center" gap={{ base: 1, sm: 2 }}>
                     <Button
-                        size="sm"
+                        size={{ base: "xs", sm: "sm" }}
+                        minH={9}
                         flexShrink={0}
-                        px={textFitPadding('修改功能')}
+                        px={{ base: 1, sm: textFitPadding('修改功能') }}
                         colorPalette="blue"
                         onClick={handleOpenQuickPicker}
                         title="添加或移除自定义功能按钮"
@@ -614,6 +618,11 @@ export function DashBoard() {
                             key={btn.key}
                             size="sm"
                             px={textFitPadding(btn.name)}
+                            maxW="full"
+                            h="auto"
+                            minH={9}
+                            whiteSpace="normal"
+                            overflowWrap="anywhere"
                             colorPalette={btn.dangerous ? 'red' : 'blue'}
                             variant={btn.dangerous ? 'solid' : 'ghost'}
                             borderWidth="1px"
@@ -624,24 +633,26 @@ export function DashBoard() {
                             {btn.name}
                         </Button>
                     ))}
-                    <Box borderWidth="1px" borderColor="currentColor" borderRadius="md" px={2} h="2rem" display="flex" alignItems="center" flexShrink={0} ml="auto">
-                        <Checkbox
-                            checked={popupResult}
-                            onCheckedChange={(details) => setPopupResult(!!details.checked)}
-                            colorPalette="blue"
-                            size="md"
-                            title="开启后，功能按钮执行完自动弹出结果汇总窗"
-                        >
-                            弹结果
-                        </Checkbox>
-                    </Box>
-                    <Box w="1px" h="1.25rem" bg="border.subtle" flexShrink={0} alignSelf="center" />
+                    <HStack ml="auto" gap={{ base: 1, sm: 2 }} wrap="wrap">
+                        <Box borderWidth="1px" borderColor="currentColor" borderRadius="md" px={{ base: 1, sm: 2 }} h="2.25rem" display="flex" alignItems="center">
+                            <Checkbox
+                                checked={popupResult}
+                                onCheckedChange={(details) => setPopupResult(!!details.checked)}
+                                colorPalette="blue"
+                                size={{ base: "sm", sm: "md" }}
+                                title="开启后，功能按钮执行完自动弹出结果汇总窗"
+                            >
+                                弹结果
+                            </Checkbox>
+                        </Box>
                         <ScheduleNotifySettings />
+                    </HStack>
                 </Flex>
 
-                <HStack gap={2}>
+                <HStack gap={2} wrap="wrap" w={{ base: 'full', md: 'auto' }} ml="auto" justify="space-between">
+                    <ClanPrepLauncher />
                     <Box bg="bg.subtle" borderRadius="md" display="flex">
-                        <Tooltip content="表格视图" openDelay={0} closeDelay={0}>
+                        <Tooltip portalled content="表格视图" openDelay={0} closeDelay={0}>
                             <IconButton
                                 aria-label="List view"
                                 size="xs"
@@ -655,7 +666,7 @@ export function DashBoard() {
                                 <FiList />
                             </IconButton>
                         </Tooltip>
-                        <Tooltip content="卡片视图" openDelay={0} closeDelay={0}>
+                        <Tooltip portalled content="卡片视图" openDelay={0} closeDelay={0}>
                             <IconButton
                                 aria-label="Grid view"
                                 size="xs"
@@ -673,7 +684,7 @@ export function DashBoard() {
 
                      <HStack gap={1}>
                         {userInfo?.clan && (
-                            <Tooltip content="导入账号 (TSV)"  openDelay={0} closeDelay={0}>
+                            <Tooltip portalled content="导入账号 (TSV)"  openDelay={0} closeDelay={0}>
                                 <IconButton
                                     aria-label="Import accounts"
                                     size="sm"
@@ -691,7 +702,7 @@ export function DashBoard() {
                             display="none"
                         />
 
-                         <Tooltip content={selectedAccounts.length > 0 ? `删除选中(${selectedAccounts.length})` : '删除全部'}  openDelay={0} closeDelay={0}>
+                         <Tooltip portalled content={selectedAccounts.length > 0 ? `删除选中(${selectedAccounts.length})` : '删除全部'}  openDelay={0} closeDelay={0}>
                             <IconButton
                                 aria-label="Delete selected accounts"
                                 size="sm"
@@ -718,7 +729,7 @@ export function DashBoard() {
                             > <FiUserMinus /> </IconButton>
                         </Tooltip>
                         <Box position="relative">
-                            <Tooltip content={creatAccountSwitch.open ? '取消创建' : '创建新账号'}  openDelay={0} closeDelay={0}>
+                            <Tooltip portalled content={creatAccountSwitch.open ? '取消创建' : '创建新账号'}  openDelay={0} closeDelay={0}>
                                 <IconButton
                                     aria-label={creatAccountSwitch.open ? "Confirm creation" : "Create account"}
                                     size="sm"
@@ -745,12 +756,15 @@ export function DashBoard() {
                     borderWidth="1px"
                     borderColor="green.subtle"
                     align="center"
-                    gap={4}
+                    gap={{ base: 2, md: 4 }}
+                    wrap="wrap"
                     animation="fade-in 0.2s"
                 >
                     <Text fontWeight="bold" whiteSpace="nowrap">新账号名称:</Text>
                     <Input
                         autoFocus
+                        flex="1 1 8rem"
+                        minW={0}
                         placeholder="请输入游戏账号昵称..."
                         value={alias}
                         onChange={(e) => setAlias(e.target.value)}
@@ -779,8 +793,8 @@ export function DashBoard() {
             </Alert>
 
             {isTableView ? (
-                <Box borderRadius="xl">
-                    <Table.Root variant="outline" colorPalette="blue" size="sm" bg="bg.panel" borderRadius="xl" boxShadow="sm" ml="0" mr="auto">
+                <Box borderRadius="xl" overflowX={{ base: "auto", md: "visible" }}>
+                    <Table.Root minW="40rem" variant="outline" colorPalette="blue" size="sm" bg="bg.panel" borderRadius="xl" boxShadow="sm" ml="0" mr="auto">
                         <Table.Header position="sticky" top={0} bg="bg.subtle" zIndex={1} boxShadow="sm">
                             <Table.Row>
                                 <Table.ColumnHeader px={0} fontSize="md" py={4} fontWeight="bold" width="5%" textAlign="center">
@@ -866,7 +880,7 @@ export function DashBoard() {
                             全选账号
                         </Checkbox>
                     </Box>
-                    <SimpleGrid gap={4} templateColumns="repeat(auto-fill, minmax(280px, 1fr))">
+                    <SimpleGrid gap={4} templateColumns="repeat(auto-fill, minmax(min(100%, 280px), 1fr))">
                         {loadError && !userInfo ? (
                             <Card.Root bg="bg.panel" borderRadius="2xl" shadow="sm">
                                 <Card.Body py={8} textAlign="center">

@@ -32,13 +32,13 @@ export default function RunningStatus() {
             positioning={{ placement: "bottom-end" }}
         >
             <Popover.Trigger asChild>
-                <Button size="xs" variant="surface" colorPalette="cyan">
-                    <FiActivity /> 运行状态
+                <Button size="xs" variant="surface" colorPalette="cyan" aria-label="运行状态">
+                    <FiActivity /> <Box as="span" hideBelow="sm">运行状态</Box>
                 </Button>
             </Popover.Trigger>
             <Portal>
                 <Popover.Positioner>
-                    <Popover.Content>
+                    <Popover.Content maxW="calc(100vw - 2rem)">
                         <Popover.Arrow />
                         <Popover.Body>
                             {loading ? (

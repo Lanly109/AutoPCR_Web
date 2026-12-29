@@ -31,6 +31,7 @@ function AccountComponent() {
     const hasAreas = (initialAccountInfo?.area?.length ?? 0) > 0;
     const initialTab = hasCredentials && hasAreas ? '1' : '0';
 
+    const tocContainer = useRef<HTMLDivElement>(null);
     const [activeTab, setActiveTab] = useState<string>(initialTab);
     const [favOnlyMap, setFavOnlyMap] = useState<Record<string, boolean>>({});
     const [cleanLoading, setCleanLoading] = useState(false);
@@ -204,58 +205,70 @@ function AccountComponent() {
             flexDirection="column"
             height="100%"
         >
-            <Tabs.List
+            <HStack
                 bg="bg.panel"
                 p={1}
                 borderRadius="xl"
                 shadow="sm"
                 borderWidth="1px"
                 borderColor="border.subtle"
-                mb={4}
-                overflowX="auto"
+                mb={2}
                 gap={1}
-                alignItems="center"
+                wrap="wrap"
+                flexShrink={0}
             >
-                <Tabs.Trigger
-                    value="0"
-                    px={4}
-                    py={1.5}
-                    rounded="lg"
-                    fontWeight="semibold"
-                    _selected={{ bg: 'blue.solid', color: 'white', shadow: 'md' }}
-                    _hover={{ bg: 'bg.subtle', _selected: { bg: 'blue.solid', color: 'white' } }}
+                <Tabs.List
+                    flex="1 1 0"
+                    minW={0}
+                    overflowX="auto"
+                    gap={1}
+                    alignItems="center"
+                    css={{ '& [role="tab"]': { flexShrink: 0, whiteSpace: 'nowrap', px: { base: 2, md: 3 } } }}
                 >
-                    {displayName}
-                </Tabs.Trigger>
-
-                <Box width="1px" height="1em" alignSelf="center" bg="border.muted" mx={1} />
-
-                {accountInfo?.area?.map((area, index) => (
                     <Tabs.Trigger
-                        key={area?.key}
-                        value={String(index + 1)}
-                        px={3}
+                        value="0"
                         py={1.5}
                         rounded="lg"
-                        fontWeight="medium"
-                        color="fg.muted"
-                        _selected={{
-                            bg: 'bg.subtle',
-                            color: 'blue.600',
-                            fontWeight: 'bold',
-                            shadow: 'sm',
-                        }}
-                        _hover={{ bg: 'bg.subtle', color: 'fg' }}
+                        fontWeight="semibold"
+                        _selected={{ bg: 'blue.solid', color: 'white', shadow: 'md' }}
+                        _hover={{ bg: 'bg.subtle', _selected: { bg: 'blue.solid', color: 'white' } }}
                     >
-                        {area?.name}
+                        {displayName}
                     </Tabs.Trigger>
-                ))}
 
+                    <Box width="1px" height="1em" alignSelf="center" bg="border.muted" mx={1} />
+
+                    {accountInfo?.area?.map((area, index) => (
+                        <Tabs.Trigger
+                            key={area?.key}
+                            value={String(index + 1)}
+                            py={1.5}
+                            rounded="lg"
+                            fontWeight="medium"
+                            color="fg.muted"
+                            _selected={{
+                                bg: 'bg.subtle',
+                                color: 'blue.600',
+                                fontWeight: 'bold',
+                                shadow: 'sm',
+                            }}
+                            _hover={{ bg: 'bg.subtle', color: 'fg' }}
+                        >
+                            {area?.name}
+                        </Tabs.Trigger>
+                    ))}
+                </Tabs.List>
                 {activeTab !== '0' && (
-                    <HStack alignItems="center" pr={2} gap={2}>
-                        <Box w="1px" h="1.25rem" bg="border.subtle" mx={1} alignSelf="center" />
+                    <HStack
+                        order={{ base: 1, lg: 0 }}
+                        gap={{ base: 1, md: 2 }}
+                        wrap="wrap"
+                        justify="space-between"
+                        flex={{ base: '1 1 100%', lg: '0 1 auto' }}
+                    >
                         <Button
-                            size="sm"
+                            size={{ base: "xs", sm: "sm" }}
+                            minH={9}
                             variant={isCurrentTabFavOnly ? 'solid' : 'ghost'}
                             colorPalette={isCurrentTabFavOnly ? 'yellow' : 'gray'}
                             onClick={handleToggleCurrentFavOnly}
@@ -269,7 +282,8 @@ function AccountComponent() {
                             )}
                         </Button>
                         <Button
-                            size="sm"
+                            size={{ base: "xs", sm: "sm" }}
+                            minH={9}
                             variant="ghost"
                             colorPalette="orange"
                             onClick={() => void handleCleanDaily()}
@@ -290,22 +304,27 @@ function AccountComponent() {
                                 }
                             }}
                             colorPalette="blue"
-                            size="md"
+                            size={{ base: "sm", sm: "md" }}
                             title="开启后，本账号清理完日常自动弹出结果窗"
                         >
                             弹结果
                         </Checkbox>
+                    </HStack>
+                )}
+                {activeTab !== '0' && (
+                    <HStack gap={1}>
                         {statusMeta && (
                             <Tag.Root size="sm" colorPalette={statusMeta.color} variant="subtle">
                                 <Tag.StartElement>{statusMeta.icon}</Tag.StartElement>
                                 <Tag.Label>{statusMeta.label}</Tag.Label>
                             </Tag.Root>
                         )}
+                        <Box ref={tocContainer} />
                     </HStack>
                 )}
-            </Tabs.List>
+            </HStack>
 
-            <Box flex={1} overflow="auto">
+            <Box flex={1} minH={0} overflow="auto">
                 <Tabs.Content value="0">
                     <Info accountInfo={accountInfo} onSaveSuccess={refreshAccountData} />
                     <ConfigImportExport
@@ -316,8 +335,9 @@ function AccountComponent() {
                 </Tabs.Content>
 
                 {accountInfo?.area?.map((area, index) => (
-                    <Tabs.Content key={area?.key} value={String(index + 1)}>
+                    <Tabs.Content key={area?.key} value={String(index + 1)} pt={1}>
                         <Area
+                            tocContainer={tocContainer}
                             alias={accountInfo?.alias}
                             keys={area?.key}
                             areaName={area?.name}

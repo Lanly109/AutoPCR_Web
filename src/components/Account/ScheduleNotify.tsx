@@ -494,8 +494,9 @@ export function ScheduleNotifySettings() {
                     borderWidth="1px"
                     borderColor="currentColor"
                     borderRadius="md"
-                    px={2}
-                    h="2rem"
+                    px={{ base: 1, sm: 2 }}
+                    fontSize="sm"
+                    h="2.25rem"
                     display="flex"
                     alignItems="center"
                     gap={1}
@@ -513,7 +514,7 @@ export function ScheduleNotifySettings() {
             </Popover.Trigger>
             <Popover.Positioner>
                     <Popover.Content
-                        width="340px"
+                        width="min(340px, 100vw - 2rem)"
                         maxH="min(70vh, var(--available-height, 70vh))"
                         display="flex"
                         flexDirection="column"
@@ -550,7 +551,7 @@ export function ScheduleNotifySettings() {
                     <Box px={3} py={2} borderTopWidth="1px" borderTopColor="border.subtle" flexShrink={0}>
                         <Stack gap={2}>
                             {/* 通知开关 + 提醒时刻 */}
-                            <HStack gap={3}>
+                            <HStack gap={3} wrap="wrap">
                                 <Checkbox
                                     checked={prefs.enabled}
                                     onCheckedChange={(details) => {
