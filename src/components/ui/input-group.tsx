@@ -12,7 +12,11 @@ export const InputGroup = React.forwardRef<HTMLDivElement, InputGroupProps>(
     const { startElement, endElement, children, ...rest } = props
     return (
       <Group attached ref={ref} {...rest}>
-        {startElement && <InputAddon>{startElement}</InputAddon>}
+        {startElement && (
+          <InputAddon maxW="50%" whiteSpace="normal" overflowWrap="anywhere" h="auto" minH="2.25rem" px={2}>
+            {startElement}
+          </InputAddon>
+        )}
         {children}
         {endElement && <InputAddon>{endElement}</InputAddon>}
       </Group>

@@ -8,26 +8,27 @@ export default function ClanPrepLauncher() {
     const [open, setOpen] = useState(false);
     return (
         <>
-            <Tooltip content="会战准备" openDelay={0} closeDelay={0}>
+            <Tooltip portalled content="会战准备" openDelay={0} closeDelay={0}>
                 <IconButton
                     aria-label="会战准备"
-                    position="fixed"
+                    position={{ base: "relative", md: "fixed" }}
                     right={0}
-                    top="50%"
-                    transform="translateY(-50%)"
+                    top={{ md: "50%" }}
+                    transform={{ md: "translateY(-50%)" }}
                     zIndex={20}
-                    w="30px"
+                    w={{ base: "auto", md: "30px" }}
                     minW="30px"
-                    h="110px"
-                    minH="110px"
-                    borderRadius="10px 0 0 10px"
+                    h={{ base: "2.25rem", md: "110px" }}
+                    px={{ base: 2, md: 0 }}
+                    borderRadius={{ base: "md", md: "10px 0 0 10px" }}
                     colorPalette="teal"
                     shadow="md"
                     onClick={() => setOpen(true)}
                 >
                     <Box
                         as="span"
-                        style={{ writingMode: 'vertical-rl', letterSpacing: 3 }}
+                        css={{ writingMode: { md: 'vertical-rl' } }}
+                        letterSpacing={{ md: '3px' }}
                         fontSize="sm"
                         fontWeight="bold"
                     >
@@ -41,7 +42,7 @@ export default function ClanPrepLauncher() {
                     <Drawer.Positioner>
                         <Drawer.Content>
                             <Drawer.Header>
-                                <Drawer.Title>
+                                <Drawer.Title pr={7}>
                                     会战准备
                                     <Text as="span" fontSize="2xs" color="fg.muted" fontWeight="normal" ml={2}>
                                         默认会在日程通知里检测到会战开放日时，设定时间里自动拉取数据/自动以下按钮执行。作业数据2小时最多拉取一次。

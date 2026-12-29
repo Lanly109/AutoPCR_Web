@@ -45,7 +45,7 @@ const NavItem = ({ icon, children, href, onClick, ...rest }: NavItemProps) => {
         <Flex
             align="center"
             py={2}
-            px={3}
+            px={{ base: 2, md: 3 }}
             borderRadius="0"
             role="group"
             cursor="pointer"
@@ -134,15 +134,15 @@ export default function Nav() {
     }
 
     return (
-        <Flex flexDirection={'column'} height={'100vh'} bg="bg.canvas">
-            <Box top={0} left={0} right={0} zIndex={20} bg="transparent" px={4} py={0}>
+        <Flex flexDirection={'column'} h="100vh" css={{ "@supports (height: 100dvh)": { height: "100dvh" } }} bg="bg.canvas">
+            <Box top={0} left={0} right={0} zIndex={20} bg="transparent" px={{ base: 2, md: 4 }} py={0}>
                 <Flex h={14} alignItems={'center'} justifyContent={'space-between'}>
-                    <Box>
+                    <Box minW={0} mr={2}>
                         <Link to={InfoRoute.to}>
                             <Image src={autopcr} alt="autopcr" h="32px" w="auto" objectFit="contain" />
                         </Link>
                     </Box>
-                    <HStack as={'nav'} gap={isSmallScreen ? 1 : 4}>
+                    <HStack as={'nav'} flexShrink={0} gap={isSmallScreen ? 1 : 4}>
                         <NavItem key="dashboard" href={InfoRoute.to} icon={FiHome} >
                             一览
                         </NavItem>
@@ -169,7 +169,7 @@ export default function Nav() {
                 </Flex>
             </Box>
 
-            <Flex p={4} flex={1} overflow={'auto'} flexDirection={'column'} zIndex={1}>
+            <Flex p={{ base: 2, md: 4 }} flex={1} overflow={'auto'} flexDirection={'column'} zIndex={1}>
                 <ScheduleNotifyWatcher />
                 <Outlet />
             </Flex>

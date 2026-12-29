@@ -233,7 +233,8 @@ function ConfigInt({ alias, value, info, onConfigUpdate }: ConfigProps) {
     return (
         <InputGroup w="full" minH={ROW_H} alignItems="center" startElement={info.desc}>
             <Box
-                w="18%"
+                w="7.5rem"
+                minW={0}
                 h={ROW_H}
                 maxH={ROW_H}
                 display="flex"
@@ -324,7 +325,7 @@ function ConfigSingleSearch({ alias, value, info, onConfigUpdate }: ConfigProps)
 
     return (
         <InputGroup
-            w="1/3"
+            w="full" maxW="36rem"
             minH={ROW_H}
             alignItems="center"
             startElement={info.desc}
@@ -343,8 +344,8 @@ function ConfigSingleSelect({ alias, value, info, onConfigUpdate }: ConfigProps)
     const [selectValue, , save] = useConfigState(alias, info.key, value as string | number, onConfigUpdate);
 
     return (
-        <InputGroup w="1/4" minH={ROW_H} alignItems="center" startElement={info.desc}>
-            <NativeSelect.Root size="sm" w="full" flex="1">
+        <InputGroup w="full" maxW="30rem" minH={ROW_H} alignItems="center" startElement={info.desc}>
+            <NativeSelect.Root size="sm" minW={0} flex="1">
                 <NativeSelect.Field
                     h={ROW_H}
                     id={info.key}
@@ -468,7 +469,7 @@ function ConfigTime({ alias, value, info, onConfigUpdate }: ConfigProps) {
     };
 
     return (
-        <InputGroup w="min" minH={ROW_H} alignItems="center" startElement={info.desc}>
+        <InputGroup w="full" maxW="24rem" minH={ROW_H} alignItems="center" startElement={info.desc}>
             <Input
                 type="time"
                 h={ROW_H}
@@ -564,7 +565,7 @@ function ConfigMultiSearch({ alias, value, info, onConfigUpdate }: ConfigProps) 
 
     return (
         <InputGroup
-            w="1/3"
+            w="full" maxW="36rem"
             minH={ROW_H}
             alignItems="center"
             startElement={info.desc}

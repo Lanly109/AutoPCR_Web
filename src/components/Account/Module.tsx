@@ -263,6 +263,8 @@ export default function Module({ alias, areaKey, areaName, config, info, isOpen,
 
     return (
         <Card.Root
+            minW={0}
+            overflowWrap="anywhere"
             colorPalette="brand"
             bg="bg.panel"
             borderRadius="2xl"
@@ -273,9 +275,9 @@ export default function Module({ alias, areaKey, areaName, config, info, isOpen,
             _hover={{ shadow: 'md', borderColor: "blue.400" }}
             {...rest}
         >
-            <Card.Header py={3} cursor="pointer" onClick={handleHeaderClick}>
-                <Flex align="center" wrap="wrap" gap={2}>
-                    <Box onClick={(e) => e.stopPropagation()} mr={{ base: 1, md: 1 }}>
+            <Card.Header px={{ base: 3, md: 4 }} py={{ base: 2, md: 2.5 }} cursor="pointer" onClick={handleHeaderClick}>
+                <Flex align="center" wrap="wrap" gap={{ base: 1.5, md: 2 }}>
+                    <Box onClick={(e) => e.stopPropagation()} mr={1}>
                         <Checkbox
                             checked={!!config[info.key]}
                             onCheckedChange={onCheckedChange}
@@ -283,9 +285,9 @@ export default function Module({ alias, areaKey, areaName, config, info, isOpen,
                             colorPalette="blue"
                         />
                     </Box>
-                    <Box flex="1" minW="0">
-                        <HStack gap={2} flexWrap="wrap" align="center">
-                            <Heading size={{ base: 'sm', md: 'md' }} fontWeight="bold" truncate>{info?.name}</Heading>
+                    <Box flex="1 1 5.25rem" minW="0">
+                        <HStack gap={1.5} flexWrap="wrap" align="center">
+                            <Heading size={{ base: 'sm', md: 'md' }} fontWeight="bold" minW={0}>{info?.name}</Heading>
 
                             <Box
                                 onClick={handleToggleFav}
@@ -307,7 +309,7 @@ export default function Module({ alias, areaKey, areaName, config, info, isOpen,
                             ))}
                         </HStack>
                     </Box>
-                    <HStack gap={{ base: 1, md: 2 }} flexShrink={0}>
+                    <HStack gap={{ base: 1, md: 2 }} flexShrink={0} ml="auto" css={{ "& > button": { px: { base: 1.5, sm: 2.5, md: 3 } } }}>
                         {info?.runnable &&
                             <Button size={{ base: 'xs', md: 'sm' }} variant="surface" colorPalette='blue' loading={isOpen} onClick={handleExecuteWrapper}>执行</Button>
                         }
@@ -326,7 +328,7 @@ export default function Module({ alias, areaKey, areaName, config, info, isOpen,
 
             {/* 折叠卸载设置树省内存；Config 已回写 Area，再展开不会回到旧值 */}
             {isExpanded && (
-                <Card.Body pt={0} animation="fade-in 0.2s">
+                <Card.Body px={{ base: 3, md: 4 }} pt={0} animation="fade-in 0.2s">
                     <Stack gap='1.5'>
                         {info?.description &&
                             <Box bg="bg.subtle" px={3} py={2} borderRadius="lg" fontSize="sm" color="fg.muted">

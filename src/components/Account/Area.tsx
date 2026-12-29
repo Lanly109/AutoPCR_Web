@@ -1,4 +1,4 @@
-import { Box, Button, Flex, IconButton, Popover, Stack, Text, useDisclosure } from '@chakra-ui/react';
+import { Box, Button, Grid, IconButton, Popover, Portal, Text, useDisclosure } from '@chakra-ui/react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { FiCompass } from 'react-icons/fi';
@@ -14,6 +14,7 @@ interface AreaProps {
     keys: string;
     areaName: string;
     showOnlyFav?: boolean;
+    tocContainer?: React.RefObject<HTMLDivElement>;
 }
 
 export interface TocItem {
@@ -65,7 +66,7 @@ function mergeFavIntoConfig(alias: string, key: string, res: ModuleResponse): Mo
     }
 }
 
-export default function Area({ alias, keys: key, areaName, showOnlyFav = false }: AreaProps) {
+export default function Area({ alias, keys: key, areaName, tocContainer, showOnlyFav = false }: AreaProps) {
     const cached = alias && key ? getCachedAreaConfig(alias, key) : undefined;
 
     const [retryTick, setRetryTick] = useState(0);
@@ -164,76 +165,73 @@ export default function Area({ alias, keys: key, areaName, showOnlyFav = false }
 
     return (
         <>
-            <Box pb={20} position="relative">
-                <Stack gap={4}>
-                    {state.isLoading && !config ? (
-                        Array.from({ length: 4 }).map((_, i) => (
-                            <Box key={i} p={6} borderWidth="1px" borderRadius="2xl" bg="bg.panel" shadow="sm">
-                                <Skeleton height="30px" width="40%" mb={4} />
-                                <Skeleton height="20px" width="100%" mb={2} />
-                                <Skeleton height="20px" width="80%" mb={2} />
-                                <Skeleton height="20px" width="90%" mb={6} />
-                                <Skeleton height="40px" width="100%" />
-                            </Box>
-                        ))
-                    ) : state.error && !config ? (
-                        <Box p={6} borderWidth="1px" borderRadius="2xl" bg="bg.panel" shadow="sm" textAlign="center">
-                            <Text color="fg.muted" mb={3}>加载配置失败，请检查网络后重试</Text>
-                            <Button colorPalette="blue" onClick={() => setRetryTick((t) => t + 1)}>重试</Button>
-                        </Box>
-                    ) : (
-                        visibleModules.map((module) => {
-                            const moduleInfo = config?.info?.[module];
-                            if (!moduleInfo) return null;
-
-                            return (
-                                <Module
-                                    key={module}
-                                    id={module}
-                                    alias={alias}
-                                    areaKey={key}
-                                    areaName={areaName}
-                                    config={config?.config ?? {}}
-                                    info={moduleInfo}
-                                    isOpen={open}
-                                    onOpen={onOpen}
-                                    onClose={onClose}
-                                    onConfigUpdate={handleConfigUpdate}
-                                />
-                            );
-                        })
-                    )}
-                </Stack>
-            </Box>
-
-            <Flex
-                position="fixed"
-                right={{ base: '3', md: '6' }}
-                top="50%"
-                transform="translateY(-50%)"
-                justifyContent="center"
-                alignItems="center"
-                zIndex={100}
+            <Grid
+                pb={4}
+                gap={3}
+                alignItems="start"
+                templateColumns="repeat(auto-fill, minmax(min(100%, 32rem), 1fr))"
             >
-                <Popover.Root lazyMount open={tocOpen} onOpenChange={(d) => setTocOpen(d.open)} positioning={{ placement: 'left', gutter: 4 }}>
+                {state.isLoading && !config ? (
+                    Array.from({ length: 4 }).map((_, i) => (
+                        <Box key={i} p={6} borderWidth="1px" borderRadius="2xl" bg="bg.panel" shadow="sm">
+                            <Skeleton height="30px" width="40%" mb={4} />
+                            <Skeleton height="20px" width="100%" mb={2} />
+                            <Skeleton height="20px" width="80%" mb={2} />
+                            <Skeleton height="20px" width="90%" mb={6} />
+                            <Skeleton height="40px" width="100%" />
+                        </Box>
+                    ))
+                ) : state.error && !config ? (
+                    <Box gridColumn="1 / -1" p={6} borderWidth="1px" borderRadius="2xl" bg="bg.panel" shadow="sm" textAlign="center">
+                        <Text color="fg.muted" mb={3}>加载配置失败，请检查网络后重试</Text>
+                        <Button colorPalette="blue" onClick={() => setRetryTick((t) => t + 1)}>重试</Button>
+                    </Box>
+                ) : (
+                    visibleModules.map((module) => {
+                        const moduleInfo = config?.info?.[module];
+                        if (!moduleInfo) return null;
+
+                        return (
+                            <Module
+                                key={module}
+                                id={module}
+                                alias={alias}
+                                areaKey={key}
+                                areaName={areaName}
+                                config={config?.config ?? {}}
+                                info={moduleInfo}
+                                isOpen={open}
+                                onOpen={onOpen}
+                                onClose={onClose}
+                                onConfigUpdate={handleConfigUpdate}
+                            />
+                        );
+                    })
+                )}
+            </Grid>
+
+            <Portal container={tocContainer} disabled={!tocContainer}>
+                <Popover.Root lazyMount open={tocOpen} onOpenChange={(d) => setTocOpen(d.open)} positioning={{ placement: 'bottom-end', gutter: 4 }}>
                     <Popover.Trigger asChild>
                         <IconButton
                             aria-label="TOC"
                             colorPalette="blue"
-                            size={{ base: 'lg', md: 'xl' }}
-                            rounded="full"
-                            shadow="xl"
-                            transition="transform 0.2s ease"
-                            _hover={{ transform: 'scale(1.1)', shadow: '2xl' }}
+                            title="功能目录"
+                            size="sm"
+                            variant="subtle"
                         >
                             <FiCompass />
                         </IconButton>
                     </Popover.Trigger>
-                    <Popover.Content width="auto" minW="200px">
-                        <Toc maxH="60vh" tocList={tocList} onNavigate={() => setTocOpen(false)} />
-                    </Popover.Content>
+                    <Portal>
+                        <Popover.Positioner>
+                            <Popover.Content w="min(18rem, 100vw - 2rem)">
+                                <Toc maxH="min(60vh, var(--available-height, 60vh))" tocList={tocList} onNavigate={() => setTocOpen(false)} />
+                            </Popover.Content>
+                        </Popover.Positioner>
+                    </Portal>
                 </Popover.Root>
-            </Flex>
+            </Portal>
         </>
     );
 }
