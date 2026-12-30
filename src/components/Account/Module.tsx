@@ -29,7 +29,7 @@ interface ModuleProps extends React.ComponentProps<typeof Card.Root> {
 
 export default function Module({ alias, areaKey, areaName, config, info, isOpen, onOpen, onClose, onConfigUpdate, ...rest }: ModuleProps) {
 
-    /** 一键把炼成属性1-4全部设为同一属性（2物攻 4魔攻 12物贯 13法贯），乐观回写+失败回滚（仅还原仍等于乐观值的键，避免覆盖用户手改） */
+    /** 一键把炼成属性1-4全部设为同一属性（按后端候选项兼容新旧属性），乐观回写+失败回滚（仅还原仍等于乐观值的键，避免覆盖用户手改） */
     const bulkBusyRef = useRef(false);
     const [bulkBusy, setBulkBusy] = useState(false); // 视觉反馈：执行中按钮转圈+全组禁用
     // 回滚判定要读“此刻”的配置：闭包里的 config 是 await 前的旧值，守卫会恒 false 导致回滚失效
@@ -350,11 +350,14 @@ export default function Module({ alias, areaKey, areaName, config, info, isOpen,
                                                 {key === 'ex_equip_rainbow_enchance_sub_status_4' && (
                                                     <Flex gap={2} wrap="wrap">
                                                         {([
+                                                            { label: '全部攻击', value: -1 },
+                                                            { label: '全部贯通', value: -2 },
+                                                            { label: '全部暴击', value: -3 },
                                                             { label: '全部物攻', value: 2 },
                                                             { label: '全部魔攻', value: 4 },
                                                             { label: '全部物贯', value: 12 },
                                                             { label: '全部法贯', value: 13 },
-                                                        ] as const).map((opt) => (
+                                                        ] as const).filter(opt => info.config[key].candidates.some(c => c.value === opt.value)).map((opt) => (
                                                             <Button
                                                                 key={opt.label}
                                                                 size="xs"
