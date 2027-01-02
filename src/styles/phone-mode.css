@@ -386,7 +386,7 @@ html[data-phone-mode="1"].dark {
 /* ==================================================================
  * 3. 全局：正文、滚动条、选区
  * ================================================================== */
-/* 手机模式在移动端用 620px 画布整体等比缩放；禁用系统字体自动放大，保证缩小后排版与桌面 620 窄列一致 */
+/* 手机模式在移动端用 540px 画布整体等比缩放（一屏约 9 张模块卡）；禁用系统字体自动放大，保证缩小后排版与桌面窄列一致 */
 html[data-phone-mode="1"] {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -497,7 +497,7 @@ html[data-phone-mode="1"].dark .cyber-backdrop__vignette {
  * 5. 手机壳布局：内容收进居中窄列
  * ================================================================== */
 html[data-phone-mode="1"] .cyber-shell {
-  max-width: 620px;
+  max-width: 540px;
   width: 100%;
   margin: 0 auto;
   position: relative;
@@ -1093,6 +1093,16 @@ html[data-phone-mode="1"] [data-cyber-tabs] > .chakra-stack > :first-child {
   display: none;
 }
 
+/* 540 画布：9 个账号/分区 Tab 收紧内边距与间距，保持单行不折行 */
+html[data-phone-mode="1"] [data-cyber-tabs] .chakra-tabs__list {
+  gap: 8px 2px;
+}
+
+html[data-phone-mode="1"] [data-cyber-tabs] .chakra-tabs__trigger {
+  padding-inline: 8px !important;
+  font-size: 13px !important;
+}
+
 html[data-phone-mode="1"] [data-cyber-tabs] .chakra-button,
 html[data-phone-mode="1"] [data-cyber-tabs] .chakra-tabs__trigger,
 html[data-phone-mode="1"] [data-cyber-tabs] .chakra-checkbox__root,
@@ -1161,11 +1171,11 @@ html[data-phone-mode="1"] [data-cyber-dash-toolbar] p {
 }
 
 /* ==================================================================
- * 11. 极窄桌面窗口（≤560px）降级：顶栏收窄、模块卡两行排布、TOC 按钮下移
- *     说明：真机手机走 viewport width=620 画布等比缩放（布局视口 620px，不触发本节），
- *     与桌面端 620px 窄列完全一致；只有桌面浏览器窗口被拖得比手机画布还窄时才启用这套折行布局。
+ * 11. 极窄桌面窗口（<540px，比手机画布还窄）降级：顶栏收窄、模块卡两行排布、TOC 按钮下移
+ *     说明：真机手机走 viewport width=540 画布等比缩放（布局视口 540px，不触发本节），
+ *     与桌面端 540px 窄列完全一致；只有桌面浏览器窗口被拖得比手机画布还窄时才启用这套折行布局。
  * ================================================================== */
-@media (max-width: 560px) {
+@media (max-width: 539.98px) {
   /* 内容列更宽一点：左右各 10px */
   html[data-phone-mode="1"] [data-cyber-content] {
     padding: 10px 10px 92px;
@@ -1333,7 +1343,7 @@ html[data-phone-mode="1"] [data-cyber-dash-toolbar] p {
 /* ==================================================================
  * 12. 极窄桌面窗口：右侧「会战准备」竖排入口收窄，减少对内容遮挡
  * ================================================================== */
-@media (max-width: 560px) {
+@media (max-width: 539.98px) {
   html[data-phone-mode="1"] button[aria-label="会战准备"] {
     width: 24px !important;
     min-width: 24px !important;

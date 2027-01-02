@@ -14,12 +14,13 @@ import { Tooltip } from '../ui/tooltip';
  */
 export const PHONE_MODE_KEY = 'autopcr_phone_mode';
 
-/** 手机模式画布宽度：移动端浏览器按此宽度排版后整体等比缩放到屏幕，桌面端则是居中的 620px 窄列 */
-export const PHONE_VIEWPORT_WIDTH = 620;
+/** 手机模式画布宽度：移动端浏览器按此宽度排版后整体等比缩放到屏幕，桌面端则是居中的窄列。
+ *  540 而不是 620：同样的布局下卡片/文字在手机上放大约 15%，一屏完整显示的模块卡从 11 行降到 9 行。 */
+export const PHONE_VIEWPORT_WIDTH = 540;
 const VIEWPORT_DEFAULT = 'width=device-width, initial-scale=1.0';
 const VIEWPORT_PHONE = `width=${PHONE_VIEWPORT_WIDTH}`;
 
-/** 同步 <meta name="viewport">：手机模式开启时把布局视口固定为 620px（桌面浏览器会忽略该标签） */
+/** 同步 <meta name="viewport">：手机模式开启时把布局视口固定为画布宽度（桌面浏览器会忽略该标签） */
 export function applyPhoneViewport(on: boolean): void {
     if (typeof document === 'undefined') return;
     const meta = document.getElementById('app-viewport');

@@ -13,13 +13,13 @@
     </style>
     <script>
       /* 手机模式预置：在首帧渲染前把 data-phone-mode 挂到 <html>，避免刷新时闪一下原主题；
-         同时把视口切成 620px 画布，让移动浏览器把手机模式整页等比缩放（桌面浏览器忽略 viewport meta） */
+         同时把视口切成 540px 画布，让移动浏览器把手机模式整页等比缩放（桌面浏览器忽略 viewport meta） */
       (function () {
         try {
           if (localStorage.getItem('autopcr_phone_mode') === '1') {
             document.documentElement.setAttribute('data-phone-mode', '1');
             var meta = document.getElementById('app-viewport');
-            if (meta) meta.setAttribute('content', 'width=620');
+            if (meta) meta.setAttribute('content', 'width=540');
           }
         } catch (e) {}
       })();
