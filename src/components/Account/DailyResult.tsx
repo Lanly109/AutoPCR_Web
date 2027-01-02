@@ -8,6 +8,8 @@ import { useEffect, useState } from 'react'
 import { AxiosError } from 'axios'
 import { Fetch } from '@api/APIUtils'
 import { toaster } from '../../components/ui/toaster'
+import { usePhoneMode } from '../phone/PhoneMode'
+import { DailyReportCards } from '../phone/CyberResultCards'
 
 interface DailyResultProps {
     resultData: ModuleResultResponse | null
@@ -26,6 +28,11 @@ export function DailyResult({ url }: { url: string }) {
             toaster.create({ type: 'error', title: '获取日常结果失败', description: error.response?.data as string || "网络错误" });
         });
     }, [url]);
+    const { phoneMode } = usePhoneMode();
+    if (phoneMode) {
+        // 手机模式：日常报告走卡片（顶部摘要 + 可折叠模块卡），与清日常内置引擎版一致
+        return <DailyReportCards resultData={resultData} />;
+    }
     return (
         <DailyResultTable resultData={resultData} />
     )

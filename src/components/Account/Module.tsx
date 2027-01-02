@@ -272,10 +272,11 @@ export default function Module({ alias, areaKey, areaName, config, info, isOpen,
             transition="all 0.2s"
             _hover={{ shadow: 'md', borderColor: "blue.400" }}
             {...rest}
+            className={`cyber-module-card${rest.className ? ` ${rest.className}` : ''}`}
         >
-            <Card.Header py={3} cursor="pointer" onClick={handleHeaderClick}>
-                <Flex align="center" wrap="wrap" gap={2}>
-                    <Box onClick={(e) => e.stopPropagation()} mr={{ base: 1, md: 1 }}>
+            <Card.Header py={3} cursor="pointer" onClick={handleHeaderClick} className="cyber-module-head-wrap">
+                <Flex align="center" wrap="wrap" gap={2} className="cyber-module-row">
+                    <Box onClick={(e) => e.stopPropagation()} mr={{ base: 1, md: 1 }} className="cyber-module-check">
                         <Checkbox
                             checked={!!config[info.key]}
                             onCheckedChange={onCheckedChange}
@@ -283,9 +284,9 @@ export default function Module({ alias, areaKey, areaName, config, info, isOpen,
                             colorPalette="blue"
                         />
                     </Box>
-                    <Box flex="1" minW="0">
+                    <Box flex="1" minW="0" className="cyber-module-main">
                         <HStack gap={2} flexWrap="wrap" align="center">
-                            <Heading size={{ base: 'sm', md: 'md' }} fontWeight="bold" truncate>{info?.name}</Heading>
+                            <Heading size={{ base: 'sm', md: 'md' }} fontWeight="bold" truncate className="cyber-module-name">{info?.name}</Heading>
 
                             <Box
                                 onClick={handleToggleFav}
@@ -307,7 +308,7 @@ export default function Module({ alias, areaKey, areaName, config, info, isOpen,
                             ))}
                         </HStack>
                     </Box>
-                    <HStack gap={{ base: 1, md: 2 }} flexShrink={0}>
+                    <HStack gap={{ base: 1, md: 2 }} flexShrink={0} className="cyber-module-actions">
                         {info?.runnable &&
                             <Button size={{ base: 'xs', md: 'sm' }} variant="surface" colorPalette='blue' loading={isOpen} onClick={handleExecuteWrapper}>执行</Button>
                         }

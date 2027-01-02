@@ -215,6 +215,7 @@ function AccountComponent() {
                 overflowX="auto"
                 gap={1}
                 alignItems="center"
+                data-cyber-tabs
             >
                 <Tabs.Trigger
                     value="0"

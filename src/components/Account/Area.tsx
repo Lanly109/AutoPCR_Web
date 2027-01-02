@@ -168,7 +168,7 @@ export default function Area({ alias, keys: key, areaName, showOnlyFav = false }
                 <Stack gap={4}>
                     {state.isLoading && !config ? (
                         Array.from({ length: 4 }).map((_, i) => (
-                            <Box key={i} p={6} borderWidth="1px" borderRadius="2xl" bg="bg.panel" shadow="sm">
+                            <Box key={i} p={6} borderWidth="1px" borderRadius="2xl" bg="bg.panel" shadow="sm" className="cyber-panel">
                                 <Skeleton height="30px" width="40%" mb={4} />
                                 <Skeleton height="20px" width="100%" mb={2} />
                                 <Skeleton height="20px" width="80%" mb={2} />
@@ -177,7 +177,7 @@ export default function Area({ alias, keys: key, areaName, showOnlyFav = false }
                             </Box>
                         ))
                     ) : state.error && !config ? (
-                        <Box p={6} borderWidth="1px" borderRadius="2xl" bg="bg.panel" shadow="sm" textAlign="center">
+                        <Box p={6} borderWidth="1px" borderRadius="2xl" bg="bg.panel" shadow="sm" textAlign="center" className="cyber-panel">
                             <Text color="fg.muted" mb={3}>加载配置失败，请检查网络后重试</Text>
                             <Button colorPalette="blue" onClick={() => setRetryTick((t) => t + 1)}>重试</Button>
                         </Box>
@@ -214,6 +214,7 @@ export default function Area({ alias, keys: key, areaName, showOnlyFav = false }
                 justifyContent="center"
                 alignItems="center"
                 zIndex={100}
+                className="cyber-toc-fab"
             >
                 <Popover.Root lazyMount open={tocOpen} onOpenChange={(d) => setTocOpen(d.open)} positioning={{ placement: 'left', gutter: 4 }}>
                     <Popover.Trigger asChild>

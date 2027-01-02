@@ -31,6 +31,7 @@ import {useEffect} from 'react'
 import {useUserRole} from "@api/Account.ts";
 import RunningStatus from '../Account/RunningStatus';
 import { ScheduleNotifyWatcher } from '../Account/ScheduleNotify';
+import { PhoneModeToggle, usePhoneMode } from '../phone/PhoneMode';
 
 interface NavItemProps extends FlexProps {
     icon?: IconType
@@ -40,6 +41,8 @@ interface NavItemProps extends FlexProps {
 
 const NavItem = ({ icon, children, href, onClick, ...rest }: NavItemProps) => {
     const isSmallScreen = useBreakpointValue({ base: true, md: false });
+    const { phoneMode } = usePhoneMode();
+    const iconOnly = isSmallScreen || phoneMode;
 
     const content = (
         <Flex
@@ -60,12 +63,12 @@ const NavItem = ({ icon, children, href, onClick, ...rest }: NavItemProps) => {
             {...rest}>
             {icon && (
                 <Icon
-                    mr={isSmallScreen ? "0" : "2"}
+                    mr={iconOnly ? "0" : "2"}
                     fontSize="18"
                     as={icon}
                 />
             )}
-            {!isSmallScreen && <Text fontSize="sm" fontWeight="medium">{children}</Text>}
+            {!isSmallScreen && <Text fontSize="sm" fontWeight="medium" className="cyber-nav-label">{children}</Text>}
         </Flex>
     );
 
@@ -83,7 +86,7 @@ const NavItem = ({ icon, children, href, onClick, ...rest }: NavItemProps) => {
                 style={{ textDecoration: 'none' }}
             >
                 {/* Need to override color for active state manually as activeProps style applies to the 'a' tag */}
-                 <Tooltip content={isSmallScreen ? children : undefined}>
+                 <Tooltip content={iconOnly ? children : undefined}>
                     {content}
                  </Tooltip>
             </Link>
@@ -91,7 +94,7 @@ const NavItem = ({ icon, children, href, onClick, ...rest }: NavItemProps) => {
     }
 
     return (
-        <Tooltip content={isSmallScreen ? children : undefined}>
+        <Tooltip content={iconOnly ? children : undefined}>
             {content}
         </Tooltip>
     )
@@ -134,8 +137,8 @@ export default function Nav() {
     }
 
     return (
-        <Flex flexDirection={'column'} height={'100vh'} bg="bg.canvas">
-            <Box top={0} left={0} right={0} zIndex={20} bg="transparent" px={4} py={0}>
+        <Flex flexDirection={'column'} height={'100vh'} bg="bg.canvas" className="cyber-shell">
+            <Box top={0} left={0} right={0} zIndex={20} bg="transparent" px={4} py={0} data-cyber-topbar>
                 <Flex h={14} alignItems={'center'} justifyContent={'space-between'}>
                     <Box>
                         <Link to={InfoRoute.to}>
@@ -155,6 +158,7 @@ export default function Nav() {
                     </HStack>
                     <Flex alignItems={'center'} gap={2}>
                         <RunningStatus />
+                        <PhoneModeToggle size={isSmallScreen ? "sm" : "md"} />
                         <Button
                             aria-label="Toggle color mode"
                             onClick={toggleColorMode}
@@ -169,12 +173,12 @@ export default function Nav() {
                 </Flex>
             </Box>
 
-            <Flex p={4} flex={1} overflow={'auto'} flexDirection={'column'} zIndex={1}>
+            <Flex p={4} flex={1} overflow={'auto'} flexDirection={'column'} zIndex={1} data-cyber-content>
                 <ScheduleNotifyWatcher />
                 <Outlet />
             </Flex>
 
-            <Box py={0} pb={2} bg="transparent" px={4} textAlign='right'>
+            <Box py={0} pb={2} bg="transparent" px={4} textAlign='right' data-cyber-footer>
                 <Text fontSize="xs" color="fg.muted">
                     Powered by <a href="https://github.com/cc004/autopcr" target="_blank" rel="noreferrer">AutoPCR</a> & <a href="https://github.com/Lanly109/AutoPCR_Web" target="_blank" rel="noreferrer">AutoPCR_Web</a> · {APP_VERSION}
                 </Text>
