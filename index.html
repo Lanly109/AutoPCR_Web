@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" id="app-viewport" content="width=device-width, initial-scale=1.0" />
     <title>AutoPCR</title>
     <style>
       /* 恒定保留文档级滚动条槽位：弹层（日程通知面板等）开合时页面宽度不再抖动 */
@@ -11,6 +11,19 @@
         overflow-y: scroll;
       }
     </style>
+    <script>
+      /* 手机模式预置：在首帧渲染前把 data-phone-mode 挂到 <html>，避免刷新时闪一下原主题；
+         同时把视口切成 620px 画布，让移动浏览器把手机模式整页等比缩放（桌面浏览器忽略 viewport meta） */
+      (function () {
+        try {
+          if (localStorage.getItem('autopcr_phone_mode') === '1') {
+            document.documentElement.setAttribute('data-phone-mode', '1');
+            var meta = document.getElementById('app-viewport');
+            if (meta) meta.setAttribute('content', 'width=620');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

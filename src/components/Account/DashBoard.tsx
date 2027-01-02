@@ -562,6 +562,8 @@ export function DashBoard() {
                 align="flex-start"
                 wrap="wrap"
                 gap={2}
+                className="cyber-panel"
+                data-cyber-dash-toolbar
             >
                 <HStack gap={2} alignItems="center">
                     <Box w="80px" flexShrink={0} fontSize="xs" color="fg.muted" lineHeight="1.5" display="flex" alignItems="center">
@@ -747,6 +749,7 @@ export function DashBoard() {
                     align="center"
                     gap={4}
                     animation="fade-in 0.2s"
+                    className="cyber-panel"
                 >
                     <Text fontWeight="bold" whiteSpace="nowrap">新账号名称:</Text>
                     <Input

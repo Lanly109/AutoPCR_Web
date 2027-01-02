@@ -1,0 +1,1368 @@
+/*
+ * 手机模式（轻赛博 / 清日常内置引擎版同款画风）
+ * ------------------------------------------------------------------
+ * 全部样式只在 <html data-phone-mode="1"> 下生效；关闭开关即完全回到原主题。
+ * 色板取自 3333v1 App 的 Theme.kt：
+ *   浅色：冰白底 + 电光青 #00D2E6 + 全息紫 #5B3DF5 + 霓虹洋红 #FF4FB0
+ *   夜间：深空底 #05070F → 夜蓝 #0B1024 → 夜紫 #140A28 + 霓虹紫 #B7A5FF / 霓虹青 #5CF0FF / 霓虹洋红 #FF8AD4
+ */
+
+/* ==================================================================
+ * 1. 设计变量
+ * ================================================================== */
+html[data-phone-mode="1"] {
+  --cyber-cyan: #00d2e6;
+  --cyber-violet: #5b3df5;
+  --cyber-magenta: #ff4fb0;
+  --cyber-ice: #f5f7fe;
+
+  --cyber-night-deep: #05070f;
+  --cyber-night-indigo: #0b1024;
+  --cyber-night-plum: #140a28;
+  --cyber-night-violet: #b7a5ff;
+  --cyber-night-cyan: #5cf0ff;
+  --cyber-night-magenta: #ff8ad4;
+
+  /* 当前主题的语义色（浅色） */
+  --cyber-accent: var(--cyber-violet);
+  --cyber-panel: rgba(251, 252, 254, 0.9);
+  --cyber-panel-solid: rgba(251, 252, 254, 0.97);
+  --cyber-inset: rgba(227, 233, 247, 0.6);
+  --cyber-text: #10142a;
+  --cyber-text-muted: #4a5470;
+
+  /* 发丝描边三层透明度（浅色 0.30 / 0.30*0.22 / 0.30*0.62） */
+  --cyber-hair-1: 30%;
+  --cyber-hair-2: 7%;
+  --cyber-hair-3: 19%;
+
+  background: #f5f7fe;
+  color-scheme: light;
+}
+
+html[data-phone-mode="1"].dark {
+  --cyber-accent: var(--cyber-night-violet);
+  --cyber-panel: rgba(20, 29, 51, 0.86);
+  --cyber-panel-solid: rgba(15, 22, 44, 0.97);
+  --cyber-inset: rgba(26, 34, 56, 0.55);
+  --cyber-text: #e9edff;
+  --cyber-text-muted: #a9b4d6;
+
+  /* 发丝描边三层透明度（夜间 0.34 / 0.34*0.22 / 0.34*0.62） */
+  --cyber-hair-1: 34%;
+  --cyber-hair-2: 7.5%;
+  --cyber-hair-3: 21%;
+
+  background: #05070f;
+  color-scheme: dark;
+}
+
+/* ==================================================================
+ * 2. Chakra 色板重映射：轻赛博色板
+ *    （色阶是全局 token，明暗各自的语义 token 会自动引用对应色阶）
+ * ================================================================== */
+
+/* brand：全息紫 */
+html[data-phone-mode="1"] {
+  --chakra-colors-brand-50: #f1eeff;
+  --chakra-colors-brand-100: #e4deff;
+  --chakra-colors-brand-200: #cdc3ff;
+  --chakra-colors-brand-300: #c0b2ff;
+  --chakra-colors-brand-400: #9c86ff;
+  --chakra-colors-brand-500: #5b3df5;
+  --chakra-colors-brand-600: #4a2fe0;
+  --chakra-colors-brand-700: #3c24c4;
+  --chakra-colors-brand-800: #2e1b9e;
+  --chakra-colors-brand-900: #241578;
+  --chakra-colors-brand-950: #150b45;
+
+  --chakra-colors-brand-solid: #5b3df5;
+  --chakra-colors-brand-contrast: #ffffff;
+  --chakra-colors-brand-fg: #4a2fe0;
+  --chakra-colors-brand-muted: #ece8ff;
+  --chakra-colors-brand-subtle: #e4deff;
+  --chakra-colors-brand-emphasized: #4a2fe0;
+  --chakra-colors-brand-focus-ring: #5b3df5;
+
+  /* blue → 全息紫（浅色主色 #5B3DF5，onPrimary 白） */
+  --chakra-colors-blue-50: #f3f0ff;
+  --chakra-colors-blue-100: #e8e2ff;
+  --chakra-colors-blue-200: #d5ccff;
+  --chakra-colors-blue-300: #c0b2ff;
+  --chakra-colors-blue-400: #9c86ff;
+  --chakra-colors-blue-500: #5b3df5;
+  --chakra-colors-blue-600: #4a2fe0;
+  --chakra-colors-blue-700: #3c24c4;
+  --chakra-colors-blue-800: #2e1b9e;
+  --chakra-colors-blue-900: #241578;
+  --chakra-colors-blue-950: #150b45;
+
+  /* teal → 电光青（浅色次色 #007287，容器 #C6F4FF） */
+  --chakra-colors-teal-50: #ecfcff;
+  --chakra-colors-teal-100: #c6f4ff;
+  --chakra-colors-teal-200: #a3ecff;
+  --chakra-colors-teal-300: #6fddf7;
+  --chakra-colors-teal-400: #22c8e3;
+  --chakra-colors-teal-500: #00a9c0;
+  --chakra-colors-teal-600: #007287;
+  --chakra-colors-teal-700: #005b6e;
+  --chakra-colors-teal-800: #003f4e;
+  --chakra-colors-teal-900: #002b38;
+  --chakra-colors-teal-950: #001a22;
+
+  /* cyan → 电光青（同 teal 语义，用于 cyan 调色板组件） */
+  --chakra-colors-cyan-50: #ecfeff;
+  --chakra-colors-cyan-100: #c9faff;
+  --chakra-colors-cyan-200: #9bf3ff;
+  --chakra-colors-cyan-300: #5ce9fb;
+  --chakra-colors-cyan-400: #00d2e6;
+  --chakra-colors-cyan-500: #00b3c9;
+  --chakra-colors-cyan-600: #007f93;
+  --chakra-colors-cyan-700: #006272;
+  --chakra-colors-cyan-800: #0b4b57;
+  --chakra-colors-cyan-900: #0b3038;
+  --chakra-colors-cyan-950: #051b21;
+
+  /* purple → 霓虹洋红（浅色第三色 #C2187A，容器 #FFD8EC） */
+  --chakra-colors-purple-50: #fff3fa;
+  --chakra-colors-purple-100: #ffd8ec;
+  --chakra-colors-purple-200: #ffc0e0;
+  --chakra-colors-purple-300: #ff9fd0;
+  --chakra-colors-purple-400: #ff6fbc;
+  --chakra-colors-purple-500: #e23c9f;
+  --chakra-colors-purple-600: #c2187a;
+  --chakra-colors-purple-700: #9a1161;
+  --chakra-colors-purple-800: #700d48;
+  --chakra-colors-purple-900: #4b0830;
+  --chakra-colors-purple-950: #2c041c;
+
+  /* green → 成功绿（与内置引擎版状态色 #3DA35D 对齐） */
+  --chakra-colors-green-50: #f0fdf5;
+  --chakra-colors-green-100: #ddf8e6;
+  --chakra-colors-green-200: #bcefcc;
+  --chakra-colors-green-300: #86d9a0;
+  --chakra-colors-green-400: #55be76;
+  --chakra-colors-green-500: #3da35d;
+  --chakra-colors-green-600: #2f8f55;
+  --chakra-colors-green-700: #24703f;
+  --chakra-colors-green-800: #1b5430;
+  --chakra-colors-green-900: #143d24;
+  --chakra-colors-green-950: #0a2013;
+
+  /* orange → 警告琥珀（#E8A33D） */
+  --chakra-colors-orange-50: #fff8ec;
+  --chakra-colors-orange-100: #ffebcb;
+  --chakra-colors-orange-200: #ffd79e;
+  --chakra-colors-orange-300: #f7c06b;
+  --chakra-colors-orange-400: #f0ad4a;
+  --chakra-colors-orange-500: #e8a33d;
+  --chakra-colors-orange-600: #c67e1e;
+  --chakra-colors-orange-700: #9c5e12;
+  --chakra-colors-orange-800: #733f0d;
+  --chakra-colors-orange-900: #4d2909;
+  --chakra-colors-orange-950: #2b1604;
+
+  /* red → 错误玫红（浅色 #C62A4E） */
+  --chakra-colors-red-50: #fff1f4;
+  --chakra-colors-red-100: #ffd9e1;
+  --chakra-colors-red-200: #ffc2ce;
+  --chakra-colors-red-300: #ff9caf;
+  --chakra-colors-red-400: #f25c7b;
+  --chakra-colors-red-500: #e04164;
+  --chakra-colors-red-600: #c62a4e;
+  --chakra-colors-red-700: #9c1e3a;
+  --chakra-colors-red-800: #70142a;
+  --chakra-colors-red-900: #47091a;
+  --chakra-colors-red-950: #2a0410;
+
+  /* yellow → 收藏金 */
+  --chakra-colors-yellow-50: #fffbeb;
+  --chakra-colors-yellow-100: #fff3c4;
+  --chakra-colors-yellow-200: #ffe58f;
+  --chakra-colors-yellow-300: #ffd866;
+  --chakra-colors-yellow-400: #ffc53d;
+  --chakra-colors-yellow-500: #f0b429;
+  --chakra-colors-yellow-600: #c98f12;
+  --chakra-colors-yellow-700: #9c6c0c;
+  --chakra-colors-yellow-800: #6e4b08;
+  --chakra-colors-yellow-900: #473004;
+  --chakra-colors-yellow-950: #261802;
+}
+
+/* 浅色语义 token（覆盖 Chakra :root/.light） */
+html[data-phone-mode="1"] {
+  --chakra-colors-bg-canvas: transparent;
+  --chakra-colors-bg: #f5f7fe;
+  --chakra-colors-bg-panel: rgba(251, 252, 254, 0.9);
+  --chakra-colors-bg-subtle: rgba(227, 233, 247, 0.72);
+  --chakra-colors-bg-muted: rgba(220, 228, 244, 0.85);
+  --chakra-colors-bg-emphasized: #c7d1e6;
+  --chakra-colors-bg-glass: rgba(251, 252, 254, 0.74);
+  --chakra-colors-bg-info: #e8e2ff;
+  --chakra-colors-bg-success: #ddf8e6;
+  --chakra-colors-bg-warning: #ffebcb;
+  --chakra-colors-bg-error: #ffd9e1;
+
+  --chakra-colors-fg: #10142a;
+  --chakra-colors-fg-muted: #4a5470;
+  --chakra-colors-fg-subtle: #7a85a4;
+  --chakra-colors-fg-inverted: #f0f3ff;
+  --chakra-colors-fg-info: #4a2fe0;
+  --chakra-colors-fg-success: #2f8f55;
+  --chakra-colors-fg-warning: #c67e1e;
+  --chakra-colors-fg-error: #c62a4e;
+
+  --chakra-colors-border: #c7d1e6;
+  --chakra-colors-border-muted: rgba(199, 209, 230, 0.65);
+  --chakra-colors-border-subtle: rgba(199, 209, 230, 0.55);
+  --chakra-colors-border-emphasized: #a9b6d0;
+  --chakra-colors-border-inverted: #232b45;
+  --chakra-colors-border-info: #5b3df5;
+  --chakra-colors-border-success: #3da35d;
+  --chakra-colors-border-warning: #e8a33d;
+  --chakra-colors-border-error: #c62a4e;
+
+  --chakra-colors-sidebar-active-bg: rgba(91, 61, 245, 0.1);
+  --chakra-colors-sidebar-active-fg: #3c24c4;
+
+  --chakra-colors-color-palette-solid: #5b3df5;
+  --chakra-colors-color-palette-contrast: #ffffff;
+  --chakra-colors-color-palette-fg: #4a2fe0;
+  --chakra-colors-color-palette-subtle: #e8e2ff;
+  --chakra-colors-color-palette-muted: #d5ccff;
+  --chakra-colors-color-palette-emphasized: #c0b2ff;
+  --chakra-colors-color-palette-focus-ring: #5b3df5;
+  --chakra-colors-color-palette-border: #5b3df5;
+
+  --chakra-shadows-xs: 0 1px 4px rgba(91, 61, 245, 0.08);
+  --chakra-shadows-sm: 0 2px 10px rgba(91, 61, 245, 0.08);
+  --chakra-shadows-md: 0 6px 18px rgba(91, 61, 245, 0.1);
+  --chakra-shadows-lg: 0 10px 28px rgba(91, 61, 245, 0.14);
+  --chakra-shadows-xl: 0 16px 40px rgba(91, 61, 245, 0.18);
+  --chakra-shadows-2xl: 0 24px 56px rgba(91, 61, 245, 0.2);
+}
+
+/* 夜间语义 token（覆盖 Chakra .dark） */
+html[data-phone-mode="1"].dark {
+  --chakra-colors-bg-canvas: transparent;
+  --chakra-colors-bg: #0b1024;
+  --chakra-colors-bg-panel: rgba(20, 29, 51, 0.86);
+  --chakra-colors-bg-subtle: rgba(26, 34, 56, 0.62);
+  --chakra-colors-bg-muted: rgba(26, 34, 56, 0.85);
+  --chakra-colors-bg-emphasized: #26304c;
+  --chakra-colors-bg-glass: rgba(11, 16, 36, 0.72);
+  --chakra-colors-bg-info: rgba(91, 61, 245, 0.24);
+  --chakra-colors-bg-success: rgba(61, 163, 93, 0.22);
+  --chakra-colors-bg-warning: rgba(232, 163, 61, 0.2);
+  --chakra-colors-bg-error: rgba(198, 42, 78, 0.24);
+
+  --chakra-colors-fg: #e9edff;
+  --chakra-colors-fg-muted: #a9b4d6;
+  --chakra-colors-fg-subtle: #5e6b8c;
+  --chakra-colors-fg-inverted: #121828;
+  --chakra-colors-fg-info: #c0b2ff;
+  --chakra-colors-fg-success: #86d9a0;
+  --chakra-colors-fg-warning: #f7c06b;
+  --chakra-colors-fg-error: #ff9caf;
+
+  --chakra-colors-border: #26304c;
+  --chakra-colors-border-muted: rgba(38, 48, 76, 0.7);
+  --chakra-colors-border-subtle: rgba(38, 48, 76, 0.65);
+  --chakra-colors-border-emphasized: #3a476b;
+  --chakra-colors-border-inverted: #e9edff;
+  --chakra-colors-border-info: rgba(183, 165, 255, 0.5);
+  --chakra-colors-border-success: rgba(95, 203, 132, 0.5);
+  --chakra-colors-border-warning: rgba(232, 163, 61, 0.5);
+  --chakra-colors-border-error: rgba(255, 117, 149, 0.5);
+
+  --chakra-colors-sidebar-active-bg: rgba(183, 165, 255, 0.14);
+  --chakra-colors-sidebar-active-fg: #c9bfff;
+
+  --chakra-colors-color-palette-solid: #b7a5ff;
+  --chakra-colors-color-palette-contrast: #1b0a6b;
+  --chakra-colors-color-palette-fg: #c9bfff;
+  --chakra-colors-color-palette-subtle: rgba(91, 61, 245, 0.24);
+  --chakra-colors-color-palette-muted: rgba(91, 61, 245, 0.16);
+  --chakra-colors-color-palette-emphasized: rgba(183, 165, 255, 0.55);
+  --chakra-colors-color-palette-focus-ring: #b7a5ff;
+  --chakra-colors-color-palette-border: rgba(183, 165, 255, 0.5);
+
+  --chakra-shadows-xs: 0 1px 6px rgba(0, 0, 0, 0.4);
+  --chakra-shadows-sm: 0 2px 12px rgba(0, 0, 0, 0.45);
+  --chakra-shadows-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --chakra-shadows-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --chakra-shadows-xl: 0 20px 48px rgba(0, 0, 0, 0.55);
+  --chakra-shadows-2xl: 0 28px 64px rgba(0, 0, 0, 0.6);
+
+  /* brand / blue（主色）：夜间霓虹紫 */
+  --chakra-colors-brand-solid: #b7a5ff;
+  --chakra-colors-brand-contrast: #1b0a6b;
+  --chakra-colors-brand-fg: #c9bfff;
+  --chakra-colors-brand-muted: rgba(91, 61, 245, 0.16);
+  --chakra-colors-brand-subtle: rgba(91, 61, 245, 0.24);
+  --chakra-colors-brand-emphasized: #b7a5ff;
+  --chakra-colors-brand-focus-ring: #b7a5ff;
+
+  --chakra-colors-blue-solid: #b7a5ff;
+  --chakra-colors-blue-contrast: #1b0a6b;
+  --chakra-colors-blue-fg: #c9bfff;
+  --chakra-colors-blue-subtle: rgba(91, 61, 245, 0.24);
+  --chakra-colors-blue-muted: rgba(91, 61, 245, 0.16);
+  --chakra-colors-blue-emphasized: rgba(183, 165, 255, 0.55);
+  --chakra-colors-blue-focus-ring: #b7a5ff;
+  --chakra-colors-blue-border: rgba(183, 165, 255, 0.5);
+
+  /* teal（次色）：夜间霓虹青 */
+  --chakra-colors-teal-solid: #5cf0ff;
+  --chakra-colors-teal-contrast: #00333b;
+  --chakra-colors-teal-fg: #c4f8ff;
+  --chakra-colors-teal-subtle: rgba(11, 74, 87, 0.45);
+  --chakra-colors-teal-muted: rgba(92, 240, 255, 0.12);
+  --chakra-colors-teal-emphasized: rgba(92, 240, 255, 0.45);
+  --chakra-colors-teal-focus-ring: #5cf0ff;
+  --chakra-colors-teal-border: rgba(92, 240, 255, 0.45);
+
+  /* cyan：与 teal 同一套霓虹青 */
+  --chakra-colors-cyan-solid: #5cf0ff;
+  --chakra-colors-cyan-contrast: #00333b;
+  --chakra-colors-cyan-fg: #c4f8ff;
+  --chakra-colors-cyan-subtle: rgba(11, 74, 87, 0.45);
+  --chakra-colors-cyan-muted: rgba(92, 240, 255, 0.12);
+  --chakra-colors-cyan-emphasized: rgba(92, 240, 255, 0.45);
+  --chakra-colors-cyan-focus-ring: #5cf0ff;
+  --chakra-colors-cyan-border: rgba(92, 240, 255, 0.45);
+
+  /* purple（第三色）：夜间霓虹洋红 */
+  --chakra-colors-purple-solid: #ff8ad4;
+  --chakra-colors-purple-contrast: #4b002e;
+  --chakra-colors-purple-fg: #ffdcef;
+  --chakra-colors-purple-subtle: rgba(112, 20, 76, 0.45);
+  --chakra-colors-purple-muted: rgba(255, 138, 212, 0.14);
+  --chakra-colors-purple-emphasized: rgba(255, 138, 212, 0.5);
+  --chakra-colors-purple-focus-ring: #ff8ad4;
+  --chakra-colors-purple-border: rgba(255, 138, 212, 0.45);
+
+  /* green（成功） */
+  --chakra-colors-green-solid: #4fbe77;
+  --chakra-colors-green-contrast: #062615;
+  --chakra-colors-green-fg: #a6ebbe;
+  --chakra-colors-green-subtle: rgba(61, 163, 93, 0.22);
+  --chakra-colors-green-muted: rgba(61, 163, 93, 0.14);
+  --chakra-colors-green-emphasized: rgba(95, 203, 132, 0.5);
+  --chakra-colors-green-focus-ring: #5fcb84;
+  --chakra-colors-green-border: rgba(95, 203, 132, 0.5);
+
+  /* orange（警告） */
+  --chakra-colors-orange-solid: #e8a33d;
+  --chakra-colors-orange-contrast: #3a2408;
+  --chakra-colors-orange-fg: #ffd08a;
+  --chakra-colors-orange-subtle: rgba(232, 163, 61, 0.2);
+  --chakra-colors-orange-muted: rgba(232, 163, 61, 0.12);
+  --chakra-colors-orange-emphasized: rgba(232, 163, 61, 0.5);
+  --chakra-colors-orange-focus-ring: #e8a33d;
+  --chakra-colors-orange-border: rgba(232, 163, 61, 0.5);
+
+  /* red（错误）：夜间霓虹玫红 */
+  --chakra-colors-red-solid: #ff7595;
+  --chakra-colors-red-contrast: #4a0016;
+  --chakra-colors-red-fg: #ffc2cf;
+  --chakra-colors-red-subtle: rgba(122, 16, 48, 0.45);
+  --chakra-colors-red-muted: rgba(255, 117, 149, 0.14);
+  --chakra-colors-red-emphasized: rgba(255, 117, 149, 0.5);
+  --chakra-colors-red-focus-ring: #ff7595;
+  --chakra-colors-red-border: rgba(255, 117, 149, 0.5);
+
+  /* yellow（收藏） */
+  --chakra-colors-yellow-solid: #ffd866;
+  --chakra-colors-yellow-contrast: #3a2a05;
+  --chakra-colors-yellow-fg: #ffe58f;
+  --chakra-colors-yellow-subtle: rgba(240, 180, 41, 0.18);
+  --chakra-colors-yellow-muted: rgba(240, 180, 41, 0.12);
+  --chakra-colors-yellow-emphasized: rgba(240, 180, 41, 0.45);
+  --chakra-colors-yellow-focus-ring: #ffd866;
+  --chakra-colors-yellow-border: rgba(240, 180, 41, 0.45);
+}
+
+/* ==================================================================
+ * 3. 全局：正文、滚动条、选区
+ * ================================================================== */
+/* 手机模式在移动端用 620px 画布整体等比缩放；禁用系统字体自动放大，保证缩小后排版与桌面 620 窄列一致 */
+html[data-phone-mode="1"] {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html[data-phone-mode="1"] body {
+  background: transparent !important;
+  color: var(--chakra-colors-fg);
+  letter-spacing: 0.01em;
+}
+
+html[data-phone-mode="1"] ::selection {
+  background: color-mix(in srgb, var(--cyber-accent) 32%, transparent);
+}
+
+html[data-phone-mode="1"] *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+html[data-phone-mode="1"] *::-webkit-scrollbar-track {
+  background: transparent;
+}
+html[data-phone-mode="1"] *::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--cyber-accent) 32%, transparent);
+  border-radius: 999px;
+}
+html[data-phone-mode="1"] *::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--cyber-accent) 48%, transparent);
+}
+
+/* ==================================================================
+ * 4. 轻赛博背景（CyberBackdrop）
+ * ================================================================== */
+.cyber-backdrop {
+  display: none;
+}
+
+html[data-phone-mode="1"] .cyber-backdrop {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, #f5f7fe 0%, #edf1fc 55%, #f5f7fe 100%);
+}
+
+html[data-phone-mode="1"].dark .cyber-backdrop {
+  background: linear-gradient(180deg, #05070f 0%, #0b1024 45%, #140a28 100%);
+}
+
+.cyber-backdrop > div {
+  position: absolute;
+  inset: 0;
+}
+
+/* 浅色：全息网格 + 右上青光 + 左下紫光 */
+html[data-phone-mode="1"] .cyber-backdrop__grid {
+  background-image:
+    linear-gradient(rgba(91, 61, 245, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91, 61, 245, 0.05) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+html[data-phone-mode="1"] .cyber-backdrop__aurora--cyan {
+  background: radial-gradient(circle at 92% 4%, rgba(0, 210, 230, 0.14), transparent 62%);
+}
+html[data-phone-mode="1"] .cyber-backdrop__aurora--violet {
+  background: radial-gradient(circle at -10% 88%, rgba(91, 61, 245, 0.11), transparent 62%);
+}
+html[data-phone-mode="1"] .cyber-backdrop__aurora--magenta,
+html[data-phone-mode="1"] .cyber-backdrop__stars,
+html[data-phone-mode="1"] .cyber-backdrop__vignette {
+  display: none;
+}
+
+/* 夜间：星点 + 三色极光 + 电路网格（每 4 格一条亮线） + 暗角 */
+html[data-phone-mode="1"].dark .cyber-backdrop__stars {
+  display: block;
+  background-repeat: no-repeat;
+}
+
+html[data-phone-mode="1"].dark .cyber-backdrop__grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(rgba(92, 240, 255, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(92, 240, 255, 0.075) 1px, transparent 1px);
+  background-size: 34px 34px, 34px 34px, 136px 136px, 136px 136px;
+}
+
+html[data-phone-mode="1"].dark .cyber-backdrop__aurora--cyan {
+  background: radial-gradient(circle at 95% -3%, rgba(92, 240, 255, 0.2), transparent 58%);
+}
+html[data-phone-mode="1"].dark .cyber-backdrop__aurora--magenta {
+  display: block;
+  background: radial-gradient(circle at 102% 72%, rgba(255, 138, 212, 0.13), transparent 50%);
+}
+html[data-phone-mode="1"].dark .cyber-backdrop__aurora--violet {
+  background: radial-gradient(circle at -12% 92%, rgba(183, 165, 255, 0.2), transparent 55%);
+}
+html[data-phone-mode="1"].dark .cyber-backdrop__vignette {
+  display: block;
+  background: radial-gradient(circle at 50% 42%, transparent 0%, rgba(0, 0, 0, 0.42) 80%);
+}
+
+/* ==================================================================
+ * 5. 手机壳布局：内容收进居中窄列
+ * ================================================================== */
+html[data-phone-mode="1"] .cyber-shell {
+  max-width: 620px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+}
+
+@media (min-width: 760px) {
+  html[data-phone-mode="1"] .cyber-shell {
+    border-left: 1px solid color-mix(in srgb, var(--cyber-accent) 16%, transparent);
+    border-right: 1px solid color-mix(in srgb, var(--cyber-accent) 16%, transparent);
+    box-shadow: 0 0 60px color-mix(in srgb, var(--cyber-accent) 10%, transparent);
+  }
+}
+
+html[data-phone-mode="1"] [data-cyber-content] {
+  padding: 12px 12px 20px;
+}
+
+html[data-phone-mode="1"] [data-cyber-footer] {
+  padding: 6px 14px 10px;
+  opacity: 0.72;
+}
+
+/* ==================================================================
+ * 6. 轻赛博顶栏
+ * ================================================================== */
+html[data-phone-mode="1"] [data-cyber-topbar] {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(91, 61, 245, 0.13), rgba(91, 61, 245, 0) 45%, rgba(0, 210, 230, 0.11) 100%),
+    rgba(251, 252, 254, 0.78);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 6px 18px rgba(91, 61, 245, 0.06);
+}
+
+html[data-phone-mode="1"] [data-cyber-topbar]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(91, 61, 245, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91, 61, 245, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+html[data-phone-mode="1"] [data-cyber-topbar]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(0, 210, 230, 0.65), #5b3df5 45%, rgba(255, 79, 176, 0.85) 80%, transparent);
+  box-shadow: 0 0 14px rgba(91, 61, 245, 0.35);
+}
+
+html[data-phone-mode="1"].dark [data-cyber-topbar] {
+  background:
+    radial-gradient(circle at 0% 100%, rgba(183, 165, 255, 0.3), transparent 58%),
+    radial-gradient(circle at 100% 0%, rgba(92, 240, 255, 0.24), transparent 55%),
+    linear-gradient(90deg, rgba(183, 165, 255, 0.16), transparent 50%, rgba(92, 240, 255, 0.14)),
+    #05070f;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+html[data-phone-mode="1"].dark [data-cyber-topbar]::before {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 4px);
+  background-size: 22px 22px, 22px 22px, 100% 4px;
+}
+
+html[data-phone-mode="1"].dark [data-cyber-topbar]::after {
+  background: linear-gradient(90deg, rgba(92, 240, 255, 0.6), rgba(183, 165, 255, 0.95) 45%, rgba(255, 138, 212, 0.85) 80%, transparent);
+  box-shadow: 0 0 18px rgba(183, 165, 255, 0.45);
+}
+
+html[data-phone-mode="1"] [data-cyber-topbar] > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 窄列下顶栏不换行：LOGO 缩小、导航字距收紧、右侧控件保持不挤 */
+html[data-phone-mode="1"] [data-cyber-topbar] > div {
+    gap: 8px;
+}
+html[data-phone-mode="1"] [data-cyber-topbar] > div > * {
+  flex-shrink: 0;
+}
+html[data-phone-mode="1"] [data-cyber-topbar] nav {
+  gap: 4px !important;
+  flex-wrap: nowrap;
+}
+html[data-phone-mode="1"] [data-cyber-topbar] img {
+  height: 26px !important;
+}
+html[data-phone-mode="1"] [data-cyber-topbar] .cyber-nav-label {
+  font-size: 12px !important;
+  white-space: nowrap;
+}
+
+/* ==================================================================
+ * 7. 卡片 / 面板：半透明玻璃 + 强调色渐变发丝描边（无投影）
+ *    描边用 1px 遮罩环伪元素绘制：面板本身保持半透明，不会把描边渐变色透到卡面上
+ * ================================================================== */
+html[data-phone-mode="1"] .chakra-card__root,
+html[data-phone-mode="1"] .cyber-card,
+html[data-phone-mode="1"] .cyber-panel,
+html[data-phone-mode="1"] [data-cyber-tabs] {
+  --_cyber-accent: var(--cyber-card-accent, var(--cyber-accent));
+  position: relative;
+  border: 1px solid transparent !important;
+  border-radius: 18px !important;
+  background: var(--cyber-panel) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(12px);
+}
+
+html[data-phone-mode="1"] .chakra-card__root::before,
+html[data-phone-mode="1"] .cyber-card::before,
+html[data-phone-mode="1"] .cyber-panel::before,
+html[data-phone-mode="1"] [data-cyber-tabs]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--_cyber-accent) var(--cyber-hair-1), transparent),
+    color-mix(in srgb, var(--_cyber-accent) var(--cyber-hair-2), transparent),
+    color-mix(in srgb, var(--_cyber-accent) var(--cyber-hair-3), transparent)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+html[data-phone-mode="1"] [data-cyber-tabs] {
+  border-radius: 16px !important;
+}
+
+html[data-phone-mode="1"] .chakra-card__root:hover {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--cyber-accent) 24%, transparent),
+    0 10px 28px color-mix(in srgb, var(--cyber-accent) 16%, transparent) !important;
+}
+
+/* 弹窗：玻璃面板 + 发丝描边 */
+html[data-phone-mode="1"] .chakra-dialog__content {
+  --_cyber-accent: var(--cyber-accent);
+  position: relative;
+  border: 1px solid transparent !important;
+  border-radius: 22px !important;
+  background: var(--cyber-panel-solid) !important;
+  box-shadow: 0 24px 64px rgba(5, 7, 15, 0.35) !important;
+  color: var(--chakra-colors-fg);
+  backdrop-filter: blur(18px);
+  /* 手机模式：弹窗统一收成居中的“手机面板”，不再整屏铺满 */
+  width: min(640px, calc(100vw - 20px)) !important;
+  max-width: 640px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 92vh !important;
+  overflow-y: auto;
+  margin: auto;
+}
+
+html[data-phone-mode="1"] .chakra-dialog__content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--_cyber-accent) 40%, transparent),
+    color-mix(in srgb, var(--_cyber-accent) 10%, transparent),
+    color-mix(in srgb, var(--_cyber-accent) 26%, transparent)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+html[data-phone-mode="1"] .chakra-dialog__backdrop {
+  background: rgba(5, 7, 15, 0.5) !important;
+  backdrop-filter: blur(3px);
+}
+
+html[data-phone-mode="1"] .chakra-dialog__header {
+  border-bottom: 1px solid color-mix(in srgb, var(--cyber-accent) 18%, transparent);
+}
+
+html[data-phone-mode="1"] .chakra-popover__content,
+html[data-phone-mode="1"] .chakra-menu__content {
+  background: var(--cyber-panel-solid) !important;
+  border: 1px solid color-mix(in srgb, var(--cyber-accent) 32%, transparent) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 14px 36px rgba(5, 7, 15, 0.28) !important;
+  backdrop-filter: blur(16px);
+}
+
+/* 输入框：暗色/亮色统一成半透明玻璃 */
+html[data-phone-mode="1"] input:not([type='checkbox']):not([type='radio']):not([type='file']),
+html[data-phone-mode="1"] textarea,
+html[data-phone-mode="1"] select {
+  background-color: color-mix(in srgb, var(--cyber-panel) 70%, transparent);
+}
+
+/* 标题字距（电子面板秩序感） */
+html[data-phone-mode="1"] h1,
+html[data-phone-mode="1"] h2,
+html[data-phone-mode="1"] h3,
+html[data-phone-mode="1"] h4,
+html[data-phone-mode="1"] .chakra-heading {
+  letter-spacing: 0.02em;
+}
+
+/* ==================================================================
+ * 8. 结果卡片：状态点 / 胶囊 / 图标块 / 等宽文本 / 折叠面板
+ * ================================================================== */
+html[data-phone-mode="1"] .cyber-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+html[data-phone-mode="1"] .cyber-card {
+  padding: 14px;
+}
+
+html[data-phone-mode="1"] .cyber-card--interactive {
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+  text-align: left;
+  width: 100%;
+  display: block;
+}
+
+html[data-phone-mode="1"] .cyber-card--interactive:hover {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--cyber-card-accent, var(--cyber-accent)) 35%, transparent),
+    0 10px 26px color-mix(in srgb, var(--cyber-card-accent, var(--cyber-accent)) 18%, transparent) !important;
+}
+
+html[data-phone-mode="1"] .cyber-module-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+html[data-phone-mode="1"] .cyber-module-head:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--cyber-accent) 55%, transparent);
+  outline-offset: -2px;
+  border-radius: 18px;
+}
+
+html[data-phone-mode="1"] .cyber-module-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px 14px 14px;
+}
+
+html[data-phone-mode="1"] .cyber-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+html[data-phone-mode="1"] .cyber-card__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+html[data-phone-mode="1"] .cyber-card__title {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--cyber-text);
+  overflow-wrap: anywhere;
+}
+
+html[data-phone-mode="1"] .cyber-card__sub {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--cyber-text-muted);
+  line-height: 1.4;
+}
+
+html[data-phone-mode="1"] .cyber-status-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 8px color-mix(in srgb, currentColor 65%, transparent);
+}
+
+html[data-phone-mode="1"] .cyber-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--cyber-chip-color, var(--cyber-accent));
+  overflow: hidden;
+}
+
+html[data-phone-mode="1"] .cyber-chip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0.15;
+}
+
+html[data-phone-mode="1"] .cyber-chip > * {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-phone-mode="1"] .cyber-chip--muted {
+  color: var(--cyber-text-muted);
+}
+
+html[data-phone-mode="1"] .cyber-icon-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: var(--cyber-card-accent, var(--cyber-accent));
+  overflow: hidden;
+}
+
+html[data-phone-mode="1"] .cyber-icon-badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, currentColor, transparent 115%);
+  opacity: 0.22;
+}
+
+html[data-phone-mode="1"] .cyber-icon-badge > svg {
+  position: relative;
+  z-index: 1;
+  width: 19px;
+  height: 19px;
+}
+
+html[data-phone-mode="1"] .cyber-icon-badge--lg {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+}
+html[data-phone-mode="1"] .cyber-icon-badge--lg > svg {
+  width: 22px;
+  height: 22px;
+}
+
+html[data-phone-mode="1"] .cyber-chevron {
+  flex-shrink: 0;
+  color: var(--cyber-text-muted);
+  transition: transform 0.2s ease;
+}
+html[data-phone-mode="1"] .cyber-chevron--open {
+  transform: rotate(180deg);
+}
+
+html[data-phone-mode="1"] .cyber-log-preview {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--cyber-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[data-phone-mode="1"] .cyber-section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cyber-card-accent, var(--cyber-accent));
+  margin-bottom: 4px;
+}
+
+html[data-phone-mode="1"] .cyber-mono {
+  font-family: var(--chakra-fonts-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--cyber-text-muted);
+}
+
+html[data-phone-mode="1"] .cyber-inset {
+  background: var(--cyber-inset);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+html[data-phone-mode="1"] .cyber-divider {
+  height: 1px;
+  margin: 10px 0 8px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--cyber-accent) 22%, transparent),
+    transparent 80%
+  );
+}
+
+html[data-phone-mode="1"] .cyber-report-head__title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--cyber-text);
+}
+
+html[data-phone-mode="1"] .cyber-report-head__sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--cyber-text-muted);
+}
+
+html[data-phone-mode="1"] .cyber-report-head__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* 跳过项过滤开关（摘要卡底部胶囊按钮） */
+html[data-phone-mode="1"] .cyber-skip-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--cyber-accent) 30%, transparent);
+  background: color-mix(in srgb, var(--cyber-accent) 8%, transparent);
+  color: var(--cyber-text-muted);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+html[data-phone-mode="1"] .cyber-skip-toggle:hover {
+  background: color-mix(in srgb, var(--cyber-accent) 15%, transparent);
+  border-color: color-mix(in srgb, var(--cyber-accent) 48%, transparent);
+  color: var(--cyber-text);
+}
+
+html[data-phone-mode="1"] .cyber-skip-toggle .cyber-chevron {
+  color: inherit;
+}
+
+html[data-phone-mode="1"] .cyber-result-entry {
+  padding: 0;
+  overflow: hidden;
+}
+
+html[data-phone-mode="1"] .cyber-result-entry .chakra-accordion__itemTrigger {
+  padding: 12px;
+  gap: 10px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+}
+
+html[data-phone-mode="1"] .cyber-result-entry .chakra-accordion__itemContent {
+  padding: 0 12px 12px;
+}
+
+html[data-phone-mode="1"] .cyber-tabs .chakra-tabs__list {
+  border-bottom-color: color-mix(in srgb, var(--cyber-accent) 22%, transparent);
+  margin-bottom: 8px;
+}
+
+html[data-phone-mode="1"] .cyber-tabs .chakra-tabs__trigger {
+  color: var(--cyber-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+}
+
+html[data-phone-mode="1"] .cyber-tabs .chakra-tabs__trigger[data-selected] {
+  color: var(--cyber-accent);
+}
+
+html[data-phone-mode="1"] .cyber-tabs .chakra-tabs__indicator {
+  background: var(--cyber-accent);
+}
+
+html[data-phone-mode="1"] .cyber-tabs img {
+  border-radius: 12px;
+}
+
+/* ==================================================================
+ * 9. 登录页（手机模式单列卡片）
+ * ================================================================== */
+html[data-phone-mode="1"] [data-cyber-login] {
+  max-width: 440px;
+  width: calc(100% - 24px);
+  height: auto !important;
+  max-height: 88vh;
+  margin: 0 auto;
+  flex-direction: column !important;
+  border-radius: 24px !important;
+}
+
+html[data-phone-mode="1"] [data-cyber-login-brand] {
+  display: none !important;
+}
+
+html[data-phone-mode="1"] [data-cyber-login-mobilebrand] {
+  display: flex !important;
+}
+
+html[data-phone-mode="1"] [data-cyber-login-form] {
+  padding: 28px 22px !important;
+}
+
+/* ==================================================================
+ * 10. 账号详情页：Tab 条 / 模块卡细节
+ * ================================================================== */
+/* 危险分区/普通分区卡片悬停时抬升，用色相提示 */
+html[data-phone-mode="1"] .chakra-card__root .chakra-card__header:hover {
+  border-radius: 18px 18px 0 0;
+}
+
+/* 账号详情工具栏：账号/分区 Tab 占第一行，操作组（收藏/清理/弹结果/状态）换到第二行铺满，避免文字被挤成竖排 */
+html[data-phone-mode="1"] [data-cyber-tabs] {
+  flex-wrap: wrap;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+  row-gap: 8px;
+  padding: 10px !important;
+  align-items: center;
+}
+
+html[data-phone-mode="1"] [data-cyber-tabs] > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+html[data-phone-mode="1"] [data-cyber-tabs] > .chakra-stack {
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: 6px 8px !important;
+  margin-left: 0 !important;
+  padding: 8px 0 0 !important;
+  border-top: 1px dashed color-mix(in srgb, var(--cyber-accent) 22%, transparent);
+  justify-content: flex-start;
+}
+
+html[data-phone-mode="1"] [data-cyber-tabs] > .chakra-stack > :first-child {
+  display: none;
+}
+
+html[data-phone-mode="1"] [data-cyber-tabs] .chakra-button,
+html[data-phone-mode="1"] [data-cyber-tabs] .chakra-tabs__trigger,
+html[data-phone-mode="1"] [data-cyber-tabs] .chakra-checkbox__root,
+html[data-phone-mode="1"] [data-cyber-tabs] .chakra-checkbox__label,
+html[data-phone-mode="1"] [data-cyber-tabs] .chakra-tag__label {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 总览页工具栏：三组控件在窄屏下纵向分区（批量执行 / 自定义功能与通知 / 视图与账号管理） */
+html[data-phone-mode="1"] [data-cyber-dash-toolbar] {
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  padding: 12px !important;
+}
+
+html[data-phone-mode="1"] [data-cyber-dash-toolbar] > * {
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  width: 100%;
+}
+
+html[data-phone-mode="1"] [data-cyber-dash-toolbar] > .chakra-stack {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 6px 8px !important;
+}
+
+html[data-phone-mode="1"] [data-cyber-dash-toolbar] > .chakra-stack:first-child {
+  padding-bottom: 8px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--cyber-accent) 22%, transparent);
+}
+
+html[data-phone-mode="1"] [data-cyber-dash-toolbar] > .chakra-stack:first-child > :first-child {
+  width: auto !important;
+}
+
+html[data-phone-mode="1"] [data-cyber-dash-toolbar] > .chakra-stack:last-child {
+  padding-top: 8px;
+  border-top: 1px dashed color-mix(in srgb, var(--cyber-accent) 22%, transparent);
+  justify-content: space-between;
+  align-items: center;
+}
+
+html[data-phone-mode="1"] [data-cyber-dash-toolbar] > .chakra-stack:last-child > .chakra-stack {
+  margin-left: auto;
+}
+
+html[data-phone-mode="1"] [data-cyber-dash-toolbar] > :nth-child(2) {
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: 6px 8px !important;
+}
+
+html[data-phone-mode="1"] [data-cyber-dash-toolbar] > :nth-child(2) > * {
+  margin-left: 0 !important;
+  flex-shrink: 0;
+}
+
+html[data-phone-mode="1"] [data-cyber-dash-toolbar] button,
+html[data-phone-mode="1"] [data-cyber-dash-toolbar] .chakra-checkbox__label,
+html[data-phone-mode="1"] [data-cyber-dash-toolbar] p {
+  white-space: nowrap;
+}
+
+/* ==================================================================
+ * 11. 极窄桌面窗口（≤560px）降级：顶栏收窄、模块卡两行排布、TOC 按钮下移
+ *     说明：真机手机走 viewport width=620 画布等比缩放（布局视口 620px，不触发本节），
+ *     与桌面端 620px 窄列完全一致；只有桌面浏览器窗口被拖得比手机画布还窄时才启用这套折行布局。
+ * ================================================================== */
+@media (max-width: 560px) {
+  /* 内容列更宽一点：左右各 10px */
+  html[data-phone-mode="1"] [data-cyber-content] {
+    padding: 10px 10px 92px;
+  }
+
+  /* 顶栏：logo 缩小、导航项收窄、运行状态只留图标，避免整栏横向溢出 */
+  html[data-phone-mode="1"] [data-cyber-topbar] {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  html[data-phone-mode="1"] [data-cyber-topbar] > div {
+    gap: 6px !important;
+  }
+
+  html[data-phone-mode="1"] [data-cyber-topbar] img {
+    height: 20px !important;
+  }
+
+  html[data-phone-mode="1"] [data-cyber-topbar] nav {
+    gap: 2px !important;
+    margin-left: auto;
+  }
+
+  html[data-phone-mode="1"] [data-cyber-topbar] nav a div,
+  html[data-phone-mode="1"] [data-cyber-topbar] nav > div {
+    padding: 6px 7px !important;
+  }
+
+  html[data-phone-mode="1"] [data-cyber-topbar] > div > div:last-child {
+    gap: 4px;
+  }
+
+  html[data-phone-mode="1"] .cyber-status-btn {
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 !important;
+    border-radius: 10px;
+    justify-content: center;
+    gap: 0;
+  }
+
+  html[data-phone-mode="1"] .cyber-status-label {
+    display: none;
+  }
+
+  /* 模块卡：第一行 复选框 + 完整标题（可折行，不截断）+ 收藏 + 标签；第二行与标题左对齐放操作按钮 */
+  html[data-phone-mode="1"] .cyber-module-card > .chakra-card__header {
+    padding: 12px 12px 12px !important;
+  }
+
+  html[data-phone-mode="1"] .cyber-module-row {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "check main"
+      ". actions";
+    column-gap: 10px;
+    row-gap: 10px;
+    align-items: start;
+    width: 100%;
+  }
+
+  html[data-phone-mode="1"] .cyber-module-check {
+    grid-area: check;
+    margin: 0 !important;
+    align-self: center;
+  }
+
+  html[data-phone-mode="1"] .cyber-module-main {
+    grid-area: main;
+    min-width: 0;
+  }
+
+  html[data-phone-mode="1"] .cyber-module-name {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere;
+    line-height: 1.35 !important;
+    font-size: 16px !important;
+  }
+
+  html[data-phone-mode="1"] .cyber-module-main .chakra-stack {
+    gap: 6px !important;
+  }
+
+  html[data-phone-mode="1"] .cyber-module-actions {
+    grid-area: actions;
+    justify-self: start;
+    gap: 6px !important;
+    align-items: center;
+  }
+
+  html[data-phone-mode="1"] .cyber-module-actions .chakra-button {
+    min-height: 32px;
+    padding-inline: 14px !important;
+    border-radius: 10px !important;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  html[data-phone-mode="1"] .cyber-module-actions .chakra-button[aria-label] {
+    padding-inline: 0 !important;
+    min-width: 32px;
+    width: 32px;
+  }
+
+  /* 展开后的设置区：内边距收紧 */
+  html[data-phone-mode="1"] .cyber-module-card > .chakra-card__body {
+    padding: 0 12px 14px !important;
+  }
+
+  /* TOC 悬浮按钮：从右侧中部移到右下，缩小尺寸，避免压住卡片标题/操作 */
+  html[data-phone-mode="1"] .cyber-toc-fab {
+    top: auto !important;
+    bottom: 82px;
+    right: 10px !important;
+    transform: none !important;
+  }
+
+  html[data-phone-mode="1"] .cyber-toc-fab .chakra-button {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    font-size: 18px;
+  }
+}
+
+/* 超窄屏（≤380px，如 360/320 宽机型）：顶栏再收一档，logo 18px、右侧按钮 30px，保证不横向溢出 */
+@media (max-width: 380px) {
+  html[data-phone-mode="1"] [data-cyber-topbar] {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  html[data-phone-mode="1"] [data-cyber-topbar] > div {
+    gap: 4px !important;
+  }
+
+  html[data-phone-mode="1"] [data-cyber-topbar] img {
+    height: 18px !important;
+  }
+
+  html[data-phone-mode="1"] [data-cyber-topbar] nav a div,
+  html[data-phone-mode="1"] [data-cyber-topbar] nav > div {
+    padding: 6px 6px !important;
+  }
+
+  html[data-phone-mode="1"] [data-cyber-topbar] > div > div:last-child {
+    gap: 2px;
+  }
+
+  html[data-phone-mode="1"] [data-cyber-topbar] > div > div:last-child .chakra-button {
+    width: 30px !important;
+    min-width: 30px !important;
+    height: 30px !important;
+    padding: 0 !important;
+    justify-content: center;
+    border-radius: 10px;
+  }
+}
+
+/* ==================================================================
+ * 12. 极窄桌面窗口：右侧「会战准备」竖排入口收窄，减少对内容遮挡
+ * ================================================================== */
+@media (max-width: 560px) {
+  html[data-phone-mode="1"] button[aria-label="会战准备"] {
+    width: 24px !important;
+    min-width: 24px !important;
+    height: 92px !important;
+    min-height: 92px !important;
+    padding: 0 !important;
+    border-radius: 10px 0 0 10px !important;
+    opacity: 0.94;
+  }
+
+  html[data-phone-mode="1"] button[aria-label="会战准备"] span {
+    font-size: 12px !important;
+    letter-spacing: 1px !important;
+  }
+}
+
+/* Toast：窄屏下不再压成竖条，宽度贴合屏幕、文字正常折行 */
+html[data-phone-mode="1"] [data-scope="toast"][data-part="root"] {
+  width: min(360px, calc(100vw - 20px)) !important;
+  max-width: calc(100vw - 20px) !important;
+  min-width: 0 !important;
+}
+
+html[data-phone-mode="1"] [data-scope="toast"][data-part="title"],
+html[data-phone-mode="1"] [data-scope="toast"][data-part="description"] {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+html[data-phone-mode="1"] [data-scope="toast"][data-part="root"] > *:nth-child(2) {
+  min-width: 0;
+}

@@ -3,6 +3,7 @@ import {
     ClientOnly,
     Flex,
     Heading,
+    HStack,
     IconButton,
     Image,
 } from '@chakra-ui/react'
@@ -17,6 +18,7 @@ import { useColorMode } from '../../components/ui/color-mode'
 import { API } from '@api/APIUtils'
 import axios from 'axios'
 import { Route as AccountRoute } from '@routes/daily/_sidebar/account/index'
+import { PhoneModeToggle } from '@components/phone/PhoneMode'
 
 export const Route = createFileRoute('/daily/login')({
     component: LoginComponent,
@@ -87,7 +89,8 @@ export function LoginComponent() {
             />
 
             {/* Theme Toggle */}
-            <Box position="absolute" top={4} right={4} zIndex={10}>
+            <HStack position="absolute" top={4} right={4} zIndex={10} gap={1}>
+                <PhoneModeToggle size="lg" />
                 <ClientOnly fallback={<Skeleton w="10" h="10" />}>
                     <IconButton
                         variant="ghost"
@@ -99,7 +102,7 @@ export function LoginComponent() {
                         {colorMode === 'light' ? <LuMoon /> : <LuSun />}
                     </IconButton>
                 </ClientOnly>
-            </Box>
+            </HStack>
 
             {/* Main Card */}
             <Flex
@@ -115,6 +118,8 @@ export function LoginComponent() {
                 zIndex={1}
                 borderWidth={{ base: "0px", md: "1px" }}
                 borderColor="border.subtle"
+                className="cyber-panel"
+                data-cyber-login
             >
                 {/* Left Side: Branding - Minimalist Apple Style */}
                 <Flex
@@ -129,6 +134,7 @@ export function LoginComponent() {
                     borderColor="border.subtle"
                     display={{ base: "none", md: "flex" }}
                     position="relative"
+                    data-cyber-login-brand
                 >
                     {/* Subtle aesthetic circle to reduce emptiness */}
                     <Box
@@ -161,8 +167,9 @@ export function LoginComponent() {
                     flexDir="column" 
                     justify="center"
                     overflowY="auto"
+                    data-cyber-login-form
                 >
-                    <Flex justify="center" mb={6} display={{ base: "flex", md: "none" }}>
+                    <Flex justify="center" mb={6} display={{ base: "flex", md: "none" }} data-cyber-login-mobilebrand>
                          <Image src={autopcr} alt="autopcr" h="48px" css={{ _dark: { filter: "brightness(0) invert(1)" } }} />
                     </Flex>
                     

@@ -20,9 +20,9 @@ export const Modal = ({ isOpen, onClose, children, ...rest }: any) => {
 
 export const ModalOverlay = (props: any) => <Dialog.Backdrop {...props} />
 
-export const ModalContent = ({ children, ...rest }: any) => (
+export const ModalContent = ({ children, className, ...rest }: any) => (
     <Dialog.Positioner>
-        <Dialog.Content {...rest}>
+        <Dialog.Content {...rest} className={className ? `cyber-dialog ${className}` : 'cyber-dialog'}>
             {children}
         </Dialog.Content>
     </Dialog.Positioner>

@@ -6,6 +6,8 @@ import { ModuleResult as ModuleResultInterface } from '@/interfaces/ModuleResult
 import { Table } from '@chakra-ui/react';
 import { TableResultWrapper } from './TableResultWrapper';
 import { toaster } from '../../components/ui/toaster';
+import { usePhoneMode } from '../phone/PhoneMode';
+import { SingleResultCard } from '../phone/CyberResultCards';
 
 interface SingleResultProps {
     resultData: ModuleResultInterface | null;
@@ -22,6 +24,11 @@ export function SingleResult({ url }: { url: string }) {
                 toaster.create({ type: 'error', title: '获取日常结果失败', description: (error.response?.data as string) || '网络错误' });
             });
     }, [url]);
+    const { phoneMode } = usePhoneMode();
+    if (phoneMode) {
+        // 手机模式：单个功能结果卡片显示（状态在头部，配置 / 表格 / 结果分区平铺）
+        return <SingleResultCard resultData={resultData} />;
+    }
     return <SingleResultTable resultData={resultData} />;
 }
 

@@ -32,8 +32,8 @@ export default function RunningStatus() {
             positioning={{ placement: "bottom-end" }}
         >
             <Popover.Trigger asChild>
-                <Button size="xs" variant="surface" colorPalette="cyan">
-                    <FiActivity /> 运行状态
+                <Button size="xs" variant="surface" colorPalette="cyan" className="cyber-status-btn">
+                    <FiActivity /> <Box as="span" className="cyber-status-label">运行状态</Box>
                 </Button>
             </Popover.Trigger>
             <Portal>
